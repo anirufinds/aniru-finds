@@ -96,7 +96,8 @@ padding:12px 18px;
 border-radius:2px;
 font-size:12px;
 letter-spacing:1px;
-text-transform:uppercase
+text-transform:uppercase;
+display:inline-block
 }
 
 .hero{
@@ -205,7 +206,7 @@ gap:22px
 }
 
 .category-page{
-min-height:55vh;
+min-height:65vh;
 background:var(--ivory)
 }
 
@@ -214,7 +215,8 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 gap:15px;
-margin-bottom:28px
+margin-bottom:28px;
+flex-wrap:wrap
 }
 
 .back-link{
@@ -390,6 +392,16 @@ justify-content:space-between;
 align-items:center
 }
 
+.close-btn{
+border:1px solid var(--chocolate);
+background:transparent;
+color:var(--chocolate);
+width:36px;
+height:36px;
+font-size:18px;
+line-height:1
+}
+
 .panel h2{font-size:30px}
 
 .cart-row{
@@ -457,6 +469,7 @@ gap:10px
 align-items:start;
 flex-direction:column
 }
+.story{grid-template-columns:1fr}
 }
 
 @media(max-width:390px){
@@ -464,10 +477,6 @@ flex-direction:column
 .product img{height:250px}
 }
 </style>
-    
-
-
-
 </head>
 
 <body>
@@ -475,10 +484,10 @@ flex-direction:column
 <div class="topline" id="announcementBar" hidden></div>
 
 <header>
-<button type="button" class="menu-button" onclick="document.getElementById('menuDrawer').classList.add('open')" aria-label="Open categories menu">☰</button>
-<a class="logo" href="#home">ANIRU<small>FINDS</small></a>
+<button type="button" class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
+<a class="logo" href="./">ANIRU<small>FINDS</small></a>
 <div class="header-actions">
-<button class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
+<button type="button" class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
 </div>
 </header>
 
@@ -504,10 +513,7 @@ flex-direction:column
 
 <section class="section category-page" id="categoryPage" hidden>
 <div class="category-intro">
-<div>
-<div class="kicker">Explore the collection</div>
 <h2 id="categoryTitle">Category</h2>
-</div>
 <a class="back-link" href="./">← Back to home</a>
 </div>
 <div class="products" id="categoryProducts"></div>
@@ -557,14 +563,14 @@ ANIRU<br>
 
 </main>
 
-<footer>
+<footer id="siteFooter">
 <div>
 <strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong>
 <p>Finds that make a statement.</p>
 </div>
 <div>
 Questions or custom orders?<br>
-<a href="https://wa.me/919265715007" target="_blank">Chat with us on WhatsApp ↗</a>
+<a href="https://wa.me/919265715007" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp ↗</a>
 </div>
 <div>
 Instagram · Shipping · Returns<br>
@@ -579,31 +585,31 @@ Instagram · Shipping · Returns<br>
 <div class="menu-caption">Explore ANIRU FINDS</div>
 <h2>Categories</h2>
 </div>
-<button type="button" id="closeMenuBtn" aria-label="Close menu">✕</button>
+<button type="button" class="close-btn" id="closeMenuBtn" onclick="toggleMenu(false)" aria-label="Close menu">✕</button>
 </div>
 
 <nav class="menu-links" id="menuLinks">
 <a href="#home" onclick="toggleMenu(false)">Home</a>
-<a href="./">Best Sellers</a>
-<a href="./?category=__all__">All Products</a>
+<a href="./" onclick="toggleMenu(false)">Best Sellers</a>
+<a href="./?category=__all__" onclick="toggleMenu(false)">All Products</a>
 <a href="#story" onclick="toggleMenu(false)">Our Story</a>
-<a href="https://wa.me/919265715007" target="_blank">Contact Us ↗</a>
+<a href="https://wa.me/919265715007" target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
 </nav>
 </div>
 </div>
 
-<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()">
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
 <div class="panel">
 <div class="panel-head">
 <h2>Your bag</h2>
-<button type="button" onclick="document.getElementById('menuDrawer').classList.remove('open')" aria-label="<button type="button" onclick="toggleMenu(false)" aria-label="Close menu">✕</button>
+<button type="button" class="close-btn" id="closeCartBtn" onclick="toggleCart(false)" aria-label="Close bag">✕</button>
 </div>
 <div id="cart-items"></div>
 <div class="total">
 <span>Total</span>
 <span id="total">₹0</span>
 </div>
-<button class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
+<button type="button" class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
 <p class="note">Your order request will open in WhatsApp. We'll confirm availability, delivery charges and payment details with you.</p>
 </div>
 </div>
@@ -614,12 +620,11 @@ const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 
 let products=[];
 let cart={};
-let activeCategory='All';
 let customCategories=[];
 
 const requestedCategory=new URLSearchParams(location.search).get('category');
 
-const money=n=>"₹"+n.toLocaleString("en-IN");
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
 function escapeHtml(s){
 return String(s??'').replace(/[&<>"']/g,c=>({
@@ -631,6 +636,45 @@ return String(s??'').replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
+function normalizeCategories(raw){
+if(Array.isArray(raw)){
+return raw.map(x=>String(x||'').trim()).filter(Boolean);
+}
+if(typeof raw==='string'){
+const trimmed=raw.trim();
+if(!trimmed)return[];
+try{
+const parsed=JSON.parse(trimmed);
+if(Array.isArray(parsed)){
+return parsed.map(x=>String(x||'').trim()).filter(Boolean);
+}
+}catch(_){}
+return trimmed.split(',').map(x=>x.trim()).filter(Boolean);
+}
+return[];
+}
+
+function renderMenuCategories(cats){
+const nav=document.getElementById('menuLinks');
+if(!nav)return;
+
+nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());
+const storyLink=nav.querySelector('a[href="#story"]');
+
+cats.forEach(c=>{
+const link=document.createElement('a');
+link.href='./?category='+encodeURIComponent(c);
+link.textContent=c;
+link.dataset.dynamicCategory='1';
+link.addEventListener('click',()=>toggleMenu(false));
+if(storyLink){
+nav.insertBefore(link,storyLink);
+}else{
+nav.appendChild(link);
+}
+});
+}
+
 function productCard(p){
 return `
 <article class="product">
@@ -638,11 +682,11 @@ return `
 ${p.product_label?`<div class="kicker">${escapeHtml(p.product_label)}</div>`:''}
 <h3>${escapeHtml(p.name)}</h3>
 <div class="meta">
-<span>${escapeHtml(p.category)}</span>
+<span>${escapeHtml(p.category||'')}</span>
 <strong>${money(Number(p.price))}</strong>
 </div>
 ${Number(p.stock_quantity)>0
-?`<button onclick="add('${p.id}')">Add to bag +</button>`
+?`<button type="button" onclick="add('${escapeHtml(p.id)}')">Add to bag +</button>`
 :'<span class="sold-out">Out of stock</span>'}
 </article>`;
 }
@@ -660,9 +704,12 @@ visible.length
 
 function renderCategoryPage(){
 const page=document.getElementById('categoryPage');
-const isCategory=!!requestedCategory;
+const isCategory=Boolean(requestedCategory);
 
 ['home','shop','story','customerLove','quotesSection','ticker','announcementBar','siteFooter'].forEach(id=>{
+const el=document.getElementById(id);
+if(el)el.hidden=isCategory;
+});
 
 page.hidden=!isCategory;
 
@@ -673,62 +720,27 @@ const title=requestedCategory==='__all__'
 :requestedCategory;
 
 document.title=`${title} | ANIRU FINDS`;
-
 document.getElementById('categoryTitle').textContent=title;
 
 const matches=products.filter(p=>
-requestedCategory==='__all__'||p.category===requestedCategory
+requestedCategory==='__all__' ||
+String(p.category||'').trim().toLowerCase()===String(title).trim().toLowerCase()
 );
 
 const grid=document.getElementById('categoryProducts');
 
 grid.innerHTML=matches.length
 ?matches.map(productCard).join('')
-:`<div class="empty">
-<h3 style="font:25px Georgia;color:var(--chocolate)">Nothing here just yet.</h3>
-<p class="note">We haven't added any ${escapeHtml(title.toLowerCase())} yet. Please check back soon.</p>
-</div>`;
+:'<p class="empty">No products available in this category yet.</p>';
 }
 
-function renderCategoryPage(){
-    const page = document.getElementById('categoryPage');
-    const isCategory = Boolean(requestedCategory);
-
-    ['home','shop','story','customerLove','quotesSection',
-     'ticker','announcementBar','siteFooter'].forEach(id => {
-        const el = document.getElementById(id);
-        if(el) el.hidden = isCategory;
-    });
-
-    page.hidden = !isCategory;
-
-    if(!isCategory) return;
-
-    const title = requestedCategory === '__all__'
-        ? 'All Products'
-        : requestedCategory;
-
-    document.title = title + ' | ANIRU FINDS';
-    document.getElementById('categoryTitle').textContent = title;
-
-    const matches = products.filter(p =>
-        requestedCategory === '__all__' ||
-        String(p.category).toLowerCase() === title.toLowerCase()
-    );
-
-    const grid = document.getElementById('categoryProducts');
-
-    grid.innerHTML = matches.length
-        ? matches.map(productCard).join('')
-        : '<p class="empty">No products available in this category yet.</p>';
-}
-try{
-
+async function loadProducts(){
 const headers={
 apikey:SUPABASE_KEY,
 Authorization:'Bearer '+SUPABASE_KEY
 };
 
+try{
 const sr=await fetch(
 SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',
 {headers}
@@ -736,43 +748,20 @@ SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_o
 
 if(sr.ok){
 const sd=await sr.json();
-
 if(sd[0]){
 const a=document.getElementById('announcementBar');
 a.textContent=sd[0].announcement||'';
-a.hidden=!(sd[0].announcement_on&&sd[0].announcement);
+a.hidden=!(sd[0].announcement_on && sd[0].announcement);
 
-customCategories=Array.isArray(sd[0].categories)
-?sd[0].categories
-:[];
-
-const nav=document.getElementById('menuLinks');
-
-nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());
-
-customCategories.forEach(c => {
-    const link = document.createElement('a');
-
-    link.href = './?category=' + encodeURIComponent(c);
-    link.textContent = c;
-    link.dataset.dynamicCategory = '1';
-
-    link.addEventListener('click', () => toggleMenu(false));
-
-    nav.insertBefore(
-        link,
-        nav.querySelector('a[href="#story"]')
-    );
-});
-const link=document.createElement('a');
-link.href='./?category='+encodeURIComponent(c);
-link.textContent=c;
-link.dataset.dynamicCategory='1';
-nav.insertBefore(link,nav.querySelector('a[href="#story"]'));
-});
+customCategories=normalizeCategories(sd[0].categories);
+renderMenuCategories(customCategories);
 }
 }
+}catch(e){
+console.warn('Store settings could not load',e);
+}
 
+try{
 const r=await fetch(
 SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',
 {headers}
@@ -785,11 +774,14 @@ products=await r.json();
 renderProducts();
 renderCategoryPage();
 
+if(!requestedCategory){
 await loadHomeContent();
-
+}
 }catch(e){
 document.getElementById('products').innerHTML=
 '<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';
+document.getElementById('categoryProducts').innerHTML=
+'<p class="note">Products are temporarily unavailable. Please try again shortly.</p>';
 }
 }
 
@@ -800,7 +792,6 @@ Authorization:'Bearer '+SUPABASE_KEY
 };
 
 try{
-
 const [qr,rr]=await Promise.all([
 fetch(
 SUPABASE_URL+'/rest/v1/homepage_quotes?select=quote,sort_order&is_active=eq.true&order=sort_order.asc',
@@ -814,7 +805,6 @@ SUPABASE_URL+'/rest/v1/customer_reviews?select=review_text,image_url,sort_order&
 
 if(qr.ok){
 const qs=await qr.json();
-
 document.getElementById('homepageQuotes').innerHTML=
 qs.length
 ?qs.map(q=>`<p>“${escapeHtml(q.quote)}”</p>`).join('')
@@ -823,7 +813,6 @@ qs.length
 
 if(rr.ok){
 const rs=await rr.json();
-
 document.getElementById('reviewsGrid').innerHTML=
 rs.length
 ?rs.map(r=>`
@@ -834,16 +823,15 @@ rs.length
 `).join('')
 :'<p class="note">Customer stories coming soon.</p>';
 }
-
 }catch(e){
 console.warn('Homepage content could not load',e);
 }
 }
 
 function add(id){
-const p=products.find(x=>x.id===id);
+const p=products.find(x=>String(x.id)===String(id));
 
-if(!p||cart[id]>=Number(p.stock_quantity)){
+if(!p || cart[id]>=Number(p.stock_quantity)){
 alert('That is the available stock for this item.');
 return;
 }
@@ -852,30 +840,19 @@ cart[id]=(cart[id]||0)+1;
 renderCart();
 toggleCart(true);
 }
-document.addEventListener('DOMContentLoaded', function(){
-  const closeBtn = document.getElementById('closeMenuBtn');
-  if(closeBtn){
-    closeBtn.addEventListener('click', function(){
-      document.getElementById('menuDrawer').classList.remove('open');
-    });
-  }
-});
+
 function toggleMenu(force){
-document.getElementById('menuDrawer').classList.toggle(
-'open',
-force===undefined
-?!document.getElementById('menuDrawer').classList.contains('open')
-:force
-);
+const drawer=document.getElementById('menuDrawer');
+if(!drawer)return;
+const next=force===undefined?!drawer.classList.contains('open'):Boolean(force);
+drawer.classList.toggle('open',next);
 }
 
 function toggleCart(force){
-document.getElementById("drawer").classList.toggle(
-"open",
-force===undefined
-?!document.getElementById("drawer").classList.contains("open")
-:force
-);
+const drawer=document.getElementById('drawer');
+if(!drawer)return;
+const next=force===undefined?!drawer.classList.contains('open'):Boolean(force);
+drawer.classList.toggle('open',next);
 }
 
 function renderCart(){
@@ -887,7 +864,8 @@ entries.reduce((s,[id,q])=>s+q,0);
 document.getElementById("cart-items").innerHTML=
 entries.length
 ?entries.map(([id,q])=>{
-let p=products.find(x=>x.id==id);
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return '';
 
 return `
 <div class="cart-row">
@@ -896,25 +874,24 @@ return `
 ${money(Number(p.price))} each
 </div>
 <div class="qty">
-<button onclick="change('${id}',-1)">−</button>
+<button type="button" onclick="change('${escapeHtml(id)}',-1)">−</button>
 ${q}
-<button onclick="change('${id}',1)">+</button>
+<button type="button" onclick="change('${escapeHtml(id)}',1)">+</button>
 </div>
 </div>`;
 }).join('')
 :'<div class="empty">Your bag is waiting for something lovely.</div>';
 
 document.getElementById("total").textContent=
-money(entries.reduce((s,[id,q])=>
-s+Number(products.find(x=>x.id==id).price)*q,0
-));
+money(entries.reduce((s,[id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+return s+(p?Number(p.price)*q:0);
+},0));
 }
 
 function change(id,d){
 cart[id]=(cart[id]||0)+d;
-
 if(cart[id]<=0)delete cart[id];
-
 renderCart();
 }
 
@@ -926,16 +903,17 @@ alert("Your bag is empty.");
 return;
 }
 
-let lines=entries.map(([id,q])=>{
-let p=products.find(x=>x.id==id);
-return `${p.name} x ${q} — ${money(Number(p.price)*q)}`;
-});
+const lines=entries.map(([id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+return p?`${p.name} x ${q} — ${money(Number(p.price)*q)}`:'';
+}).filter(Boolean);
 
-let total=entries.reduce((s,[id,q])=>
-s+Number(products.find(x=>x.id==id).price)*q,0
-);
+const total=entries.reduce((s,[id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+return s+(p?Number(p.price)*q:0);
+},0);
 
-let msg=`Hi ANIRU FINDS! I'd like to place an order:
+const msg=`Hi ANIRU FINDS! I'd like to place an order:
 
 ${lines.join("\n")}
 
@@ -948,7 +926,8 @@ Pincode:
 
 window.open(
 "https://wa.me/919265715007?text="+encodeURIComponent(msg),
-"_blank"
+"_blank",
+"noopener,noreferrer"
 );
 }
 
