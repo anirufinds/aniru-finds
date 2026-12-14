@@ -570,7 +570,7 @@ Questions or custom orders?<br>
 Instagram · Shipping · Returns<br>
 <span class="note">Add your Instagram handle and policies before launch.</span>
 </div>
-<footer id="siteFooter">
+</footer>
 
 <div class="drawer menu-drawer" id="menuDrawer" onclick="if(event.target===this)toggleMenu(false)">
 <div class="panel menu-panel">
@@ -596,7 +596,7 @@ Instagram · Shipping · Returns<br>
 <div class="panel">
 <div class="panel-head">
 <h2>Your bag</h2>
-<button type="button" onclick="document.getElementById('menuDrawer').classList.remove('open')" aria-label="Close menu">✕</button>
+<button type="button" onclick="document.getElementById('menuDrawer').classList.remove('open')" aria-label="<button type="button" onclick="toggleMenu(false)" aria-label="Close menu">✕</button>
 </div>
 <div id="cart-items"></div>
 <div class="total">
@@ -690,7 +690,38 @@ grid.innerHTML=matches.length
 </div>`;
 }
 
-async function loadProducts(){
+function renderCategoryPage(){
+    const page = document.getElementById('categoryPage');
+    const isCategory = Boolean(requestedCategory);
+
+    ['home','shop','story','customerLove','quotesSection',
+     'ticker','announcementBar','siteFooter'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.hidden = isCategory;
+    });
+
+    page.hidden = !isCategory;
+
+    if(!isCategory) return;
+
+    const title = requestedCategory === '__all__'
+        ? 'All Products'
+        : requestedCategory;
+
+    document.title = title + ' | ANIRU FINDS';
+    document.getElementById('categoryTitle').textContent = title;
+
+    const matches = products.filter(p =>
+        requestedCategory === '__all__' ||
+        String(p.category).toLowerCase() === title.toLowerCase()
+    );
+
+    const grid = document.getElementById('categoryProducts');
+
+    grid.innerHTML = matches.length
+        ? matches.map(productCard).join('')
+        : '<p class="empty">No products available in this category yet.</p>';
+}
 try{
 
 const headers={
@@ -719,7 +750,20 @@ const nav=document.getElementById('menuLinks');
 
 nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());
 
-customCategories.forEach(c=>{
+customCategories.forEach(c => {
+    const link = document.createElement('a');
+
+    link.href = './?category=' + encodeURIComponent(c);
+    link.textContent = c;
+    link.dataset.dynamicCategory = '1';
+
+    link.addEventListener('click', () => toggleMenu(false));
+
+    nav.insertBefore(
+        link,
+        nav.querySelector('a[href="#story"]')
+    );
+});
 const link=document.createElement('a');
 link.href='./?category='+encodeURIComponent(c);
 link.textContent=c;
