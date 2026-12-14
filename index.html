@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#512832">
+<meta name="description" content="ANIRU FINDS — trendy, expressive jewellery and accessories for every style.">
+<title>ANIRU FINDS — Finds that make a statement</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&display=swap');
+
+/* Clean, non-3D serif typography for headings and category labels. */
+h1, h2, .category {
+  font-family:'Bodoni Moda', Georgia, serif;
+  font-weight:400;
+  text-shadow:none;
+  -webkit-text-stroke:0;
+  background:none;
+  -webkit-background-clip:border-box;
+  background-clip:border-box;
+}
+h1 { color:var(--chocolate); letter-spacing:-.5px; }
+.section-head h2 { color:var(--chocolate); letter-spacing:0; }
+.story h2 { color:var(--ivory); }
+.category { font-size:clamp(19px,2.2vw,27px); letter-spacing:0; }
+.logo { color:var(--chocolate); }
+.topline { background:var(--chocolate); }
+.cart-button,.btn { background:var(--chocolate); }
+.ticker { background:var(--lavender);color:var(--chocolate); }
+.category:nth-child(2) { background:var(--butter); }
+.category:nth-child(3) { background:var(--lavender); }
+.category:nth-child(4) { background:var(--burgundy);color:var(--ivory); }
+.story { background:var(--chocolate); }
+@media (max-width:700px) {
+  h1 { font-size:clamp(42px,12vw,64px); }
+  .section-head h2 { font-size:clamp(30px,8vw,42px); }
+}
+
+:root{--ivory:#fff9e9;--butter:#feefb8;--blue:#c4dae8;--chocolate:#432f2e;--burgundy:#74334f;--lavender:#c9b6dc;--rose:#e7a9c1;--ink:#292929;--taupe:#b7a99a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topline{background:var(--chocolate);color:var(--ivory);text-align:center;padding:9px 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid #ddd2c6;gap:20px}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:var(--chocolate);font-weight:bold}.logo small{display:block;text-align:center;font:10px Arial;letter-spacing:6px;margin-top:3px}
+nav{display:flex;gap:25px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
+.cart-button,.btn{border:0;background:var(--chocolate);color:var(--ivory);padding:12px 18px;border-radius:2px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.hero{padding:55px 5% 60px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:linear-gradient(90deg,var(--ivory) 0 58%,var(--blue) 58% 100%)}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--chocolate)}
+h1{font:clamp(45px,7vw,88px)/.95 Georgia,serif;color:var(--chocolate);font-weight:normal;margin:18px 0}
+.hero p{max-width:430px;line-height:1.7;color:#55464a;font-size:15px}
+.hero-art{min-height:380px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-art img{width:min(85%,420px);height:360px;object-fit:cover;border:12px solid var(--ivory);box-shadow:12px 12px 0 var(--lavender)}
+.stamp{position:absolute;right:0;bottom:12px;background:var(--chocolate);color:var(--ivory);padding:18px;border-radius:50%;width:105px;height:105px;display:grid;place-items:center;text-align:center;font:italic 15px Georgia;transform:rotate(10deg)}
+.ticker{background:var(--lavender);color:var(--chocolate);padding:13px 0;overflow:hidden;white-space:nowrap;font-weight:bold;letter-spacing:2px}
+.ticker span{display:inline-block;animation:move 24s linear infinite}@keyframes move{to{transform:translateX(-50%)}}
+.section{padding:65px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}
+h2{font:clamp(32px,4vw,48px) Georgia,serif;color:var(--chocolate);font-weight:normal;margin:8px 0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{min-height:145px;padding:24px;background:var(--blue);display:flex;flex-direction:column;justify-content:end;color:var(--chocolate);font:25px Georgia}
+.category:nth-child(2){background:var(--lavender)}.category:nth-child(3){background:#d9d0c4}.category:nth-child(4){background:var(--chocolate);color:var(--ivory)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:#fffaf3;padding:12px;border:1px solid #e6ddd2}
+.product img{width:100%;height:245px;object-fit:cover;background:#e5ddd2}
+.product h3{font:22px Georgia;color:var(--chocolate);font-weight:normal;margin:13px 0 5px}
+.product .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.product button{margin-top:13px;width:100%;padding:11px;border:1px solid var(--chocolate);background:transparent;color:var(--chocolate);text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.product button:hover{background:var(--chocolate);color:white}
+.note{font-size:12px;color:#746b64;line-height:1.6}
+.story{background:var(--chocolate);color:var(--ivory);display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.story h2{color:var(--ivory)}.story p{line-height:1.8;max-width:560px}
+.story-mark{border:1px solid #c9aeb0;padding:40px;text-align:center;font:italic 42px Georgia;color:var(--lavender)}
+footer{padding:35px 5%;background:var(--blue);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+.drawer{position:fixed;inset:0;background:#0007;display:none;justify-content:flex-end;z-index:10}.drawer.open{display:flex}
+.panel{background:var(--ivory);width:min(420px,100%);height:100%;padding:25px;overflow:auto}
+.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:30px}
+.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:14px 0;font-size:14px}
+.qty{display:flex;gap:8px;align-items:center}.qty button{border:1px solid #aaa;background:transparent;padding:3px 8px}
+.total{font-weight:bold;display:flex;justify-content:space-between;padding:20px 0}
+.whatsapp{width:100%;padding:15px;border:0;background:#315b45;color:white;text-transform:uppercase;letter-spacing:1px}
+.empty{padding:30px 0;color:#766}
+@media(max-width:700px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:10px}.hero{grid-template-columns:1fr;background:var(--ivory);padding-top:40px}.hero-art{background:var(--blue);min-height:300px}.hero-art img{height:270px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product img{height:180px}.story{grid-template-columns:1fr}.section{padding:48px 5%}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.product img{height:250px}}
+</style>
+</head>
+<body>
+<div class="topline">A little something unexpected · Jewellery & objects for every day</div>
+<header>
+  <a class="logo" href="#">ANIRU<small>FINDS</small></a>
+  <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#story">Our story</a></nav>
+  <button class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div><div class="kicker">Jewellery · Accessories · Self-expression</div>
+    <h1>Finds that<br>make a statement.</h1>
+    <p>Not just an accessory. A little piece of your personality. Discover expressive details, everyday favourites and pieces that refuse to blend in.</p>
+    <a class="btn" href="#shop">Explore the collection</a>
+  </div>
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery editorial still life">
+    <div class="stamp">Wear it<br>your way</div>
+  </div>
+</section>
+<div class="ticker"><span>✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ </span></div>
+<section class="section" id="categories">
+  <div class="section-head"><div><div class="kicker">Find your kind of detail</div><h2>Shop by category</h2></div><p class="note">A mix of delicate, bold, handmade and unexpected.</p></div>
+  <div class="categories">
+    <a class="category" href="#shop">Necklaces <span>↗</span></a>
+    <a class="category" href="#shop">Earrings <span>↗</span></a>
+    <a class="category" href="#shop">Rings & cuffs <span>↗</span></a>
+    <a class="category" href="#shop">Unisex edits <span>↗</span></a>
+  </div>
+</section>
+<section class="section" id="shop" style="background:var(--butter)">
+  <div class="section-head"><div><div class="kicker">The first edit</div><h2>Featured pieces</h2></div><p class="note">Demo products shown for layout. Replace names, photos and prices with your actual stock.</p></div>
+  <div class="products" id="products"></div>
+</section>
+<section class="section story" id="story">
+  <div><div class="kicker" style="color:var(--lavender)">A little about us</div><h2>Made to be<br>your kind of different.</h2>
+  <p>ANIRU FINDS is a space for pieces with personality — from subtle everyday details to bold statement accessories. Curated for every style, every mood and every identity.</p>
+  <p class="note" style="color:#d9c9c5">Add your own founder story here before launch.</p></div>
+  <div class="story-mark">ANIRU<br><span style="font:12px Arial;letter-spacing:8px">FINDS</span><br><span style="font-size:19px">✳</span></div>
+</section>
+</main>
+<footer><div><strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong><p>Finds that make a statement.</p></div><div>Questions or custom orders?<br><a href="https://wa.me/919265715007" target="_blank">Chat with us on WhatsApp ↗</a></div><div>Instagram · Shipping · Returns<br><span class="note">Add your Instagram handle and policies before launch.</span></div></footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()">
+ <div class="panel"><div class="panel-head"><h2>Your bag</h2><button onclick="toggleCart()" aria-label="Close cart">✕</button></div>
+ <div id="cart-items"></div><div class="total"><span>Total</span><span id="total">₹0</span></div>
+ <button class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
+ <p class="note">Your order request will open in WhatsApp. We'll confirm availability, delivery charges and payment details with you.</p>
+ </div>
+</div>
+<script>
+const products=[
+ {id:1,name:"Orbit Pendant",price:399,category:"Necklace",img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"Everyday Hoops",price:299,category:"Earrings",img:"https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"After Hours Ring",price:349,category:"Rings",img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"Link Chain",price:499,category:"Unisex",img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"Star Drop Earrings",price:329,category:"Earrings",img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"Sculpted Cuff",price:449,category:"Bracelet",img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"}
+];
+let cart={};
+const money=n=>"₹"+n.toLocaleString("en-IN");
+document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><h3>${p.name}</h3><div class="meta"><span>${p.category}</span><strong>${money(p.price)}</strong></div><button onclick="add(${p.id})">Add to bag +</button></article>`).join("");
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();toggleCart(true)}
+function toggleCart(force){document.getElementById("drawer").classList.toggle("open",force===undefined?!document.getElementById("drawer").classList.contains("open"):force)}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById("count").textContent=entries.reduce((s,[id,q])=>s+q,0);
+ document.getElementById("cart-items").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div><strong>${p.name}</strong><br>${money(p.price)} each</div><div class="qty"><button onclick="change(${id},-1)">−</button>${q}<button onclick="change(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Your bag is waiting for something lovely.</div>';
+ document.getElementById("total").textContent=money(entries.reduce((s,[id,q])=>s+products.find(x=>x.id==id).price*q,0));
+}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function checkout(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert("Your bag is empty.");return}
+ let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `${p.name} x ${q} — ${money(p.price*q)}`});
+ let total=entries.reduce((s,[id,q])=>s+products.find(x=>x.id==id).price*q,0);
+ let msg=`Hi ANIRU FINDS! I'd like to place an order:\n\n${lines.join("\n")}\n\nEstimated total: ${money(total)}\n\nMy name:\nDelivery address:\nPincode:\n`;
+ window.open("https://wa.me/919265715007?text="+encodeURIComponent(msg),"_blank");
+}
+renderCart();
+</script>
+</body></html>
