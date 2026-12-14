@@ -83,7 +83,7 @@ footer{padding:35px 5%;background:var(--blue);display:flex;justify-content:space
 </style>
 </head>
 <body>
-<div class="topline">A little something unexpected · Jewellery & objects for every day</div>
+<div class="topline" id="announcementBar" hidden></div>
 <header>
   <button class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
   <a class="logo" href="#home">ANIRU<small>FINDS</small></a>
@@ -116,7 +116,7 @@ footer{padding:35px 5%;background:var(--blue);display:flex;justify-content:space
 <footer><div><strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong><p>Finds that make a statement.</p></div><div>Questions or custom orders?<br><a href="https://wa.me/919265715007" target="_blank">Chat with us on WhatsApp ↗</a></div><div>Instagram · Shipping · Returns<br><span class="note">Add your Instagram handle and policies before launch.</span></div></footer>
 <div class="drawer menu-drawer" id="menuDrawer" onclick="if(event.target===this)toggleMenu(false)">
  <div class="panel menu-panel"><div class="panel-head"><div><div class="menu-caption">Explore ANIRU FINDS</div><h2>Categories</h2></div><button onclick="toggleMenu(false)" aria-label="Close menu">✕</button></div>
- <nav class="menu-links"><a href="#home" onclick="toggleMenu(false)">Home</a><a href="#shop" onclick="toggleMenu(false)">Best Sellers</a><a href="#shop" onclick="filterCategory('Women')">Women</a><a href="#shop" onclick="filterCategory('Men')">Men</a><a href="#shop" onclick="filterCategory('Unisex')">Unisex</a><a href="#shop" onclick="filterCategory('All')">All Products</a><a href="#story" onclick="toggleMenu(false)">Our Story</a><a href="https://wa.me/919265715007" target="_blank">Contact Us ↗</a></nav></div>
+ <nav class="menu-links" id="menuLinks"><a href="#home" onclick="toggleMenu(false)">Home</a><a href="#shop" onclick="filterCategory('All')">Best Sellers</a><a href="#shop" onclick="filterCategory('All Products')">All Products</a><a href="#story" onclick="toggleMenu(false)">Our Story</a><a href="https://wa.me/919265715007" target="_blank">Contact Us ↗</a></nav></div>
 </div>
 <div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()">
  <div class="panel"><div class="panel-head"><h2>Your bag</h2><button onclick="toggleCart()" aria-label="Close cart">✕</button></div>
@@ -130,16 +130,19 @@ const SUPABASE_URL="https://gsqfgeskonuefefjzita.supabase.co";
 const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 let products=[];
 let cart={};
-let activeCategory='All';
+let activeCategory='All';let customCategories=['Women','Men','Unisex'];
 const money=n=>"₹"+n.toLocaleString("en-IN");
 function renderProducts(){
  const visible=products.filter(p=>p.stock_quantity>0 && (activeCategory==='All' ? p.is_best_seller : (activeCategory==='All Products' || p.category===activeCategory)));
- document.getElementById("products").innerHTML=visible.length?visible.map(p=>`<article class="product"><img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy"><h3>${escapeHtml(p.name)}</h3><div class="meta"><span>${escapeHtml(p.category)}</span><strong>${money(Number(p.price))}</strong></div><button onclick="add('${p.id}')">Add to bag +</button></article>`).join(""):'<p class="note">Our collection is being updated. Please check back soon.</p>';
+ document.getElementById("products").innerHTML=visible.length?visible.map(p=>`<article class="product"><img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy">${p.product_label?`<div class="kicker">${escapeHtml(p.product_label)}</div>`:''}<h3>${escapeHtml(p.name)}</h3><div class="meta"><span>${escapeHtml(p.category)}</span><strong>${money(Number(p.price))}</strong></div><button onclick="add('${p.id}')">Add to bag +</button></article>`).join(""):'<p class="note">Our collection is being updated. Please check back soon.</p>';
 }
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadProducts(){
- try{const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('Could not load products');products=await r.json();renderProducts();}
- catch(e){document.getElementById('products').innerHTML='<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';}
+ try{
+  const sr=await fetch(SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
+  if(sr.ok){const sd=await sr.json();if(sd[0]){const a=document.getElementById('announcementBar');a.textContent=sd[0].announcement||'';a.hidden=!(sd[0].announcement_on&&sd[0].announcement);customCategories=Array.isArray(sd[0].categories)?sd[0].categories:customCategories;const nav=document.getElementById('menuLinks');nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());customCategories.forEach(c=>{const link=document.createElement('a');link.href='#shop';link.textContent=c;link.dataset.dynamicCategory='1';link.addEventListener('click',()=>filterCategory(c));nav.insertBefore(link,nav.querySelector('a[href="#story"]'));});}}
+  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('Could not load products');products=await r.json();renderProducts();
+ }catch(e){document.getElementById('products').innerHTML='<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';}
 }
 function add(id){const p=products.find(x=>x.id===id);if(!p||cart[id]>=Number(p.stock_quantity)){alert('That is the available stock for this item.');return}cart[id]=(cart[id]||0)+1;renderCart();toggleCart(true)}
 function toggleMenu(force){document.getElementById('menuDrawer').classList.toggle('open',force===undefined?!document.getElementById('menuDrawer').classList.contains('open'):force)}
