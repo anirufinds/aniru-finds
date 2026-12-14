@@ -579,7 +579,7 @@ Instagram · Shipping · Returns<br>
 <div class="menu-caption">Explore ANIRU FINDS</div>
 <h2>Categories</h2>
 </div>
-<button onclick="toggleMenu(false)" aria-label="Close menu">✕</button>
+<button type="button" id="closeMenuBtn" aria-label="Close menu">✕</button>
 </div>
 
 <nav class="menu-links" id="menuLinks">
@@ -808,7 +808,14 @@ cart[id]=(cart[id]||0)+1;
 renderCart();
 toggleCart(true);
 }
-
+document.addEventListener('DOMContentLoaded', function(){
+  const closeBtn = document.getElementById('closeMenuBtn');
+  if(closeBtn){
+    closeBtn.addEventListener('click', function(){
+      document.getElementById('menuDrawer').classList.remove('open');
+    });
+  }
+});
 function toggleMenu(force){
 document.getElementById('menuDrawer').classList.toggle(
 'open',
