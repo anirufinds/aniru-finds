@@ -70,6 +70,7 @@ h2{font:clamp(32px,4vw,48px) Georgia,serif;color:var(--chocolate);font-weight:no
 .story{background:var(--chocolate);color:var(--ivory);display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
 .story h2{color:var(--ivory)}.story p{line-height:1.8;max-width:560px}
 .story-mark{border:1px solid #c9aeb0;padding:40px;text-align:center;font:italic 42px Georgia;color:var(--lavender)}
+#reviewsGrid .product img{width:100%;height:250px;object-fit:cover}#quotesSection:empty{display:none}.review-caption{padding:12px;background:white;font-size:14px;line-height:1.5}
 footer{padding:35px 5%;background:var(--blue);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
 .drawer{position:fixed;inset:0;background:#0007;display:none;justify-content:flex-end;z-index:20}.drawer.open{display:flex}.panel{background:var(--ivory);width:min(420px,100%);height:100%;padding:25px;overflow:auto}.menu-drawer{justify-content:flex-start}.menu-panel{width:min(340px,82vw);box-shadow:8px 0 30px #0002}.menu-links{display:flex;flex-direction:column;margin-top:35px}.menu-links a{padding:17px 0;border-bottom:1px solid #e4d9cc;font:23px 'Bodoni Moda',Georgia,serif;color:var(--chocolate)}.menu-caption{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8b7770}
 .panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:30px}
@@ -112,6 +113,8 @@ footer{padding:35px 5%;background:var(--blue);display:flex;justify-content:space
   <p class="note" style="color:#d9c9c5">Add your own founder story here before launch.</p></div>
   <div class="story-mark">ANIRU<br><span style="font:12px Arial;letter-spacing:8px">FINDS</span><br><span style="font-size:19px">✳</span></div>
 </section>
+<section class="section" id="customerLove" style="background:var(--ivory)"><div class="section-head"><div><div class="kicker">Kind words, real moments</div><h2>Customer Love</h2></div><p class="note">A little love from the people who wear ANIRU FINDS.</p></div><div id="reviewsGrid" class="products"></div></section>
+<section class="section" id="quotesSection" style="background:var(--butter);text-align:center"><div class="kicker">A little reminder</div><div id="homepageQuotes" style="max-width:850px;margin:18px auto;font:clamp(22px,4vw,38px) 'Bodoni Moda',Georgia,serif;color:var(--chocolate)"></div></section>
 </main>
 <footer><div><strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong><p>Finds that make a statement.</p></div><div>Questions or custom orders?<br><a href="https://wa.me/919265715007" target="_blank">Chat with us on WhatsApp ↗</a></div><div>Instagram · Shipping · Returns<br><span class="note">Add your Instagram handle and policies before launch.</span></div></footer>
 <div class="drawer menu-drawer" id="menuDrawer" onclick="if(event.target===this)toggleMenu(false)">
@@ -130,7 +133,7 @@ const SUPABASE_URL="https://gsqfgeskonuefefjzita.supabase.co";
 const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 let products=[];
 let cart={};
-let activeCategory='All';let customCategories=['Women','Men','Unisex'];
+let activeCategory='All';let customCategories=[];
 const money=n=>"₹"+n.toLocaleString("en-IN");
 function renderProducts(){
  const visible=products.filter(p=>p.stock_quantity>0 && (activeCategory==='All' ? p.is_best_seller : (activeCategory==='All Products' || p.category===activeCategory)));
@@ -140,9 +143,16 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 async function loadProducts(){
  try{
   const sr=await fetch(SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
-  if(sr.ok){const sd=await sr.json();if(sd[0]){const a=document.getElementById('announcementBar');a.textContent=sd[0].announcement||'';a.hidden=!(sd[0].announcement_on&&sd[0].announcement);customCategories=Array.isArray(sd[0].categories)?sd[0].categories:customCategories;const nav=document.getElementById('menuLinks');nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());customCategories.forEach(c=>{const link=document.createElement('a');link.href='#shop';link.textContent=c;link.dataset.dynamicCategory='1';link.addEventListener('click',()=>filterCategory(c));nav.insertBefore(link,nav.querySelector('a[href="#story"]'));});}}
-  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('Could not load products');products=await r.json();renderProducts();
+  if(sr.ok){const sd=await sr.json();if(sd[0]){const a=document.getElementById('announcementBar');a.textContent=sd[0].announcement||'';a.hidden=!(sd[0].announcement_on&&sd[0].announcement);customCategories=Array.isArray(sd[0].categories)?sd[0].categories:[];const nav=document.getElementById('menuLinks');nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());customCategories.forEach(c=>{const link=document.createElement('a');link.href='#shop';link.textContent=c;link.dataset.dynamicCategory='1';link.addEventListener('click',()=>filterCategory(c));nav.insertBefore(link,nav.querySelector('a[href="#story"]'));});}}
+  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('Could not load products');products=await r.json();renderProducts();await loadHomeContent();
  }catch(e){document.getElementById('products').innerHTML='<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';}
+}
+async function loadHomeContent(){
+ const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
+ try{const [qr,rr]=await Promise.all([fetch(SUPABASE_URL+'/rest/v1/homepage_quotes?select=quote,sort_order&is_active=eq.true&order=sort_order.asc',{headers}),fetch(SUPABASE_URL+'/rest/v1/customer_reviews?select=review_text,image_url,sort_order&is_active=eq.true&order=sort_order.asc',{headers})]);
+ if(qr.ok){const qs=await qr.json();document.getElementById('homepageQuotes').innerHTML=qs.length?qs.map(q=>`<p>“${escapeHtml(q.quote)}”</p>`).join(''):'<p>Find your own kind of statement.</p>';}
+ if(rr.ok){const rs=await rr.json();document.getElementById('reviewsGrid').innerHTML=rs.length?rs.map(r=>`<article class="product"><img src="${escapeHtml(r.image_url||'')}" alt="Customer review" loading="lazy"><div class="review-caption">${escapeHtml(r.review_text||'')}</div></article>`).join(''):'<p class="note">Customer stories coming soon.</p>';}
+ }catch(e){console.warn('Homepage content could not load',e)}
 }
 function add(id){const p=products.find(x=>x.id===id);if(!p||cart[id]>=Number(p.stock_quantity)){alert('That is the available stock for this item.');return}cart[id]=(cart[id]||0)+1;renderCart();toggleCart(true)}
 function toggleMenu(force){document.getElementById('menuDrawer').classList.toggle('open',force===undefined?!document.getElementById('menuDrawer').classList.contains('open'):force)}
