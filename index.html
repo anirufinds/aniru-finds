@@ -475,7 +475,7 @@ flex-direction:column
 <div class="topline" id="announcementBar" hidden></div>
 
 <header>
-<button class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
+<button type="button" class="menu-button" onclick="document.getElementById('menuDrawer').classList.add('open')" aria-label="Open categories menu">☰</button>
 <a class="logo" href="#home">ANIRU<small>FINDS</small></a>
 <div class="header-actions">
 <button class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
