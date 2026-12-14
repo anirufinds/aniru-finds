@@ -7,172 +7,901 @@
 <meta name="description" content="ANIRU FINDS — trendy, expressive jewellery and accessories for every style.">
 <title>ANIRU FINDS — Finds that make a statement</title>
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&display=swap');
 
-/* Clean, non-3D serif typography for headings and category labels. */
-h1, h2, .category {
-  font-family:'Bodoni Moda', Georgia, serif;
-  font-weight:400;
-  text-shadow:none;
-  -webkit-text-stroke:0;
-  background:none;
-  -webkit-background-clip:border-box;
-  background-clip:border-box;
-}
-h1 { color:var(--chocolate); letter-spacing:-.5px; }
-.section-head h2 { color:var(--chocolate); letter-spacing:0; }
-.story h2 { color:var(--ivory); }
-.category { font-size:clamp(19px,2.2vw,27px); letter-spacing:0; }
-.logo { color:var(--chocolate); }
-.topline { background:var(--chocolate); }
-.cart-button,.btn { background:var(--chocolate); }
-.ticker { background:var(--lavender);color:var(--chocolate); }
-.category:nth-child(2) { background:var(--butter); }
-.category:nth-child(3) { background:var(--lavender); }
-.category:nth-child(4) { background:var(--burgundy);color:var(--ivory); }
-.story { background:var(--chocolate); }
-@media (max-width:700px) {
-  h1 { font-size:clamp(42px,12vw,64px); }
-  .section-head h2 { font-size:clamp(30px,8vw,42px); }
+:root{
+--ivory:#fff9e9;
+--butter:#feefb8;
+--blue:#c4dae8;
+--chocolate:#432f2e;
+--burgundy:#74334f;
+--lavender:#c9b6dc;
+--rose:#e7a9c1;
+--ink:#292929;
+--taupe:#b7a99a
 }
 
-:root{--ivory:#fff9e9;--butter:#feefb8;--blue:#c4dae8;--chocolate:#432f2e;--burgundy:#74334f;--lavender:#c9b6dc;--rose:#e7a9c1;--ink:#292929;--taupe:#b7a99a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.topline{background:var(--chocolate);color:var(--ivory);text-align:center;padding:9px 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 5%;border-bottom:1px solid #ddd2c6;gap:16px;position:sticky;top:0;background:var(--ivory);z-index:5}.menu-button{justify-self:start;border:0;background:transparent;color:var(--chocolate);padding:8px;font-size:25px;line-height:1}.logo{justify-self:center}
-.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:3px;color:var(--chocolate);font-weight:bold}.logo small{display:block;text-align:center;font:10px Arial;letter-spacing:6px;margin-top:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+h1,h2,.category{
+font-family:'Bodoni Moda',Georgia,serif;
+font-weight:400;
+text-shadow:none;
+-webkit-text-stroke:0;
+background:none;
+}
+
+.topline{
+background:var(--chocolate);
+color:var(--ivory);
+text-align:center;
+padding:9px 12px;
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase
+}
+
+header{
+display:grid;
+grid-template-columns:1fr auto 1fr;
+align-items:center;
+padding:16px 5%;
+border-bottom:1px solid #ddd2c6;
+gap:16px;
+position:sticky;
+top:0;
+background:var(--ivory);
+z-index:5
+}
+
+.menu-button{
+justify-self:start;
+border:0;
+background:transparent;
+color:var(--chocolate);
+padding:8px;
+font-size:25px;
+line-height:1
+}
+
+.logo{
+justify-self:center;
+font-family:Georgia,serif;
+font-size:25px;
+letter-spacing:3px;
+color:var(--chocolate);
+font-weight:bold
+}
+
+.logo small{
+display:block;
+text-align:center;
+font:10px Arial;
+letter-spacing:6px;
+margin-top:3px
+}
+
 .header-actions{justify-self:end}
-.cart-button,.btn{border:0;background:var(--chocolate);color:var(--ivory);padding:12px 18px;border-radius:2px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-.hero{padding:55px 5% 60px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:linear-gradient(90deg,var(--ivory) 0 58%,var(--blue) 58% 100%)}
-.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--chocolate)}
-h1{font:clamp(45px,7vw,88px)/.95 Georgia,serif;color:var(--chocolate);font-weight:normal;margin:18px 0}
-.hero p{max-width:430px;line-height:1.7;color:#55464a;font-size:15px}
-.hero-art{min-height:380px;display:flex;align-items:center;justify-content:center;position:relative}
-.hero-art img{width:min(85%,420px);height:360px;object-fit:cover;border:12px solid var(--ivory);box-shadow:12px 12px 0 var(--lavender)}
-.stamp{position:absolute;right:0;bottom:12px;background:var(--chocolate);color:var(--ivory);padding:18px;border-radius:50%;width:105px;height:105px;display:grid;place-items:center;text-align:center;font:italic 15px Georgia;transform:rotate(10deg)}
-.ticker{background:var(--lavender);color:var(--chocolate);padding:13px 0;overflow:hidden;white-space:nowrap;font-weight:bold;letter-spacing:2px}
-.ticker span{display:inline-block;animation:move 24s linear infinite}@keyframes move{to{transform:translateX(-50%)}}
-.section{padding:65px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}
-h2{font:clamp(32px,4vw,48px) Georgia,serif;color:var(--chocolate);font-weight:normal;margin:8px 0}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.category{min-height:145px;padding:24px;background:var(--blue);display:flex;flex-direction:column;justify-content:end;color:var(--chocolate);font:25px Georgia}
-.category:nth-child(2){background:var(--lavender)}.category:nth-child(3){background:#d9d0c4}.category:nth-child(4){background:var(--chocolate);color:var(--ivory)}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product{background:#fffaf3;padding:12px;border:1px solid #e6ddd2}
-.product img{width:100%;height:245px;object-fit:cover;background:#e5ddd2}
-.product h3{font:22px Georgia;color:var(--chocolate);font-weight:normal;margin:13px 0 5px}
-.product .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.product button{margin-top:13px;width:100%;padding:11px;border:1px solid var(--chocolate);background:transparent;color:var(--chocolate);text-transform:uppercase;letter-spacing:1px;font-size:11px}
-.product button:hover{background:var(--chocolate);color:white}
-.note{font-size:12px;color:#746b64;line-height:1.6}
-.story{background:var(--chocolate);color:var(--ivory);display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.story h2{color:var(--ivory)}.story p{line-height:1.8;max-width:560px}
-.story-mark{border:1px solid #c9aeb0;padding:40px;text-align:center;font:italic 42px Georgia;color:var(--lavender)}
-#reviewsGrid .product img{width:100%;height:250px;object-fit:cover}#quotesSection:empty{display:none}.review-caption{padding:12px;background:white;font-size:14px;line-height:1.5}
-footer{padding:35px 5%;background:var(--blue);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
-.drawer{position:fixed;inset:0;background:#0007;display:none;justify-content:flex-end;z-index:20}.drawer.open{display:flex}.panel{background:var(--ivory);width:min(420px,100%);height:100%;padding:25px;overflow:auto}.menu-drawer{justify-content:flex-start}.menu-panel{width:min(340px,82vw);box-shadow:8px 0 30px #0002}.menu-links{display:flex;flex-direction:column;margin-top:35px}.menu-links a{padding:17px 0;border-bottom:1px solid #e4d9cc;font:23px 'Bodoni Moda',Georgia,serif;color:var(--chocolate)}.menu-caption{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8b7770}
-.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:30px}
-.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:14px 0;font-size:14px}
-.qty{display:flex;gap:8px;align-items:center}.qty button{border:1px solid #aaa;background:transparent;padding:3px 8px}
-.total{font-weight:bold;display:flex;justify-content:space-between;padding:20px 0}
-.whatsapp{width:100%;padding:15px;border:0;background:#315b45;color:white;text-transform:uppercase;letter-spacing:1px}
-.empty{padding:30px 0;color:#766}
-@media(max-width:700px){header{padding:13px 4%}.hero{grid-template-columns:1fr;background:var(--ivory);padding-top:40px}.hero-art{background:var(--blue);min-height:300px}.hero-art img{height:270px}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product img{height:180px}.section{padding:48px 5%}.section-head{align-items:start;flex-direction:column}}
-@media(max-width:390px){.products{grid-template-columns:1fr}.product img{height:250px}}
+
+.cart-button,.btn{
+border:0;
+background:var(--chocolate);
+color:var(--ivory);
+padding:12px 18px;
+border-radius:2px;
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase
+}
+
+.hero{
+padding:55px 5% 60px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+background:linear-gradient(90deg,var(--ivory) 0 58%,var(--blue) 58% 100%)
+}
+
+.kicker{
+font-size:11px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--chocolate)
+}
+
+h1{
+font:clamp(45px,7vw,88px)/.95 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate);
+font-weight:normal;
+margin:18px 0
+}
+
+.hero p{
+max-width:430px;
+line-height:1.7;
+color:#55464a;
+font-size:15px
+}
+
+.hero-art{
+min-height:380px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative
+}
+
+.hero-art img{
+width:min(85%,420px);
+height:360px;
+object-fit:cover;
+border:12px solid var(--ivory);
+box-shadow:12px 12px 0 var(--lavender)
+}
+
+.stamp{
+position:absolute;
+right:0;
+bottom:12px;
+background:var(--chocolate);
+color:var(--ivory);
+padding:18px;
+border-radius:50%;
+width:105px;
+height:105px;
+display:grid;
+place-items:center;
+text-align:center;
+font:italic 15px Georgia;
+transform:rotate(10deg)
+}
+
+.ticker{
+background:var(--lavender);
+color:var(--chocolate);
+padding:13px 0;
+overflow:hidden;
+white-space:nowrap;
+font-weight:bold;
+letter-spacing:2px
+}
+
+.ticker span{
+display:inline-block;
+animation:move 24s linear infinite
+}
+
+@keyframes move{
+to{transform:translateX(-50%)}
+}
+
+.section{padding:65px 5%}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:28px;
+gap:20px
+}
+
+h2{
+font:clamp(32px,4vw,48px) 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate);
+font-weight:normal;
+margin:8px 0
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px
+}
+
+.category-page{
+min-height:55vh;
+background:var(--ivory)
+}
+
+.category-page .category-intro{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:28px
+}
+
+.back-link{
+display:inline-block;
+padding:10px 14px;
+border:1px solid var(--chocolate);
+color:var(--chocolate);
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase
+}
+
+.sold-out{
+display:block;
+margin-top:13px;
+padding:11px;
+background:#eee5dc;
+color:#765d59;
+text-align:center;
+text-transform:uppercase;
+letter-spacing:1px;
+font-size:11px
+}
+
+.product{
+background:#fffaf3;
+padding:12px;
+border:1px solid #e6ddd2
+}
+
+.product img{
+width:100%;
+height:245px;
+object-fit:cover;
+background:#e5ddd2
+}
+
+.product h3{
+font:22px Georgia;
+color:var(--chocolate);
+font-weight:normal;
+margin:13px 0 5px
+}
+
+.product .meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px
+}
+
+.product button{
+margin-top:13px;
+width:100%;
+padding:11px;
+border:1px solid var(--chocolate);
+background:transparent;
+color:var(--chocolate);
+text-transform:uppercase;
+letter-spacing:1px;
+font-size:11px
+}
+
+.product button:hover{
+background:var(--chocolate);
+color:white
+}
+
+.note{
+font-size:12px;
+color:#746b64;
+line-height:1.6
+}
+
+.story{
+background:var(--chocolate);
+color:var(--ivory);
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center
+}
+
+.story h2{color:var(--ivory)}
+
+.story p{
+line-height:1.8;
+max-width:560px
+}
+
+.story-mark{
+border:1px solid #c9aeb0;
+padding:40px;
+text-align:center;
+font:italic 42px Georgia;
+color:var(--lavender)
+}
+
+#reviewsGrid .product img{
+width:100%;
+height:250px;
+object-fit:cover
+}
+
+#quotesSection:empty{display:none}
+
+.review-caption{
+padding:12px;
+background:white;
+font-size:14px;
+line-height:1.5
+}
+
+footer{
+padding:35px 5%;
+background:var(--blue);
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+font-size:12px
+}
+
+.drawer{
+position:fixed;
+inset:0;
+background:#0007;
+display:none;
+justify-content:flex-end;
+z-index:20
+}
+
+.drawer.open{display:flex}
+
+.panel{
+background:var(--ivory);
+width:min(420px,100%);
+height:100%;
+padding:25px;
+overflow:auto
+}
+
+.menu-drawer{justify-content:flex-start}
+
+.menu-panel{
+width:min(340px,82vw);
+box-shadow:8px 0 30px #0002
+}
+
+.menu-links{
+display:flex;
+flex-direction:column;
+margin-top:35px
+}
+
+.menu-links a{
+padding:17px 0;
+border-bottom:1px solid #e4d9cc;
+font:23px 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate)
+}
+
+.menu-caption{
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#8b7770
+}
+
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.panel h2{font-size:30px}
+
+.cart-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+border-bottom:1px solid #ddd;
+padding:14px 0;
+font-size:14px
+}
+
+.qty{
+display:flex;
+gap:8px;
+align-items:center
+}
+
+.qty button{
+border:1px solid #aaa;
+background:transparent;
+padding:3px 8px
+}
+
+.total{
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+padding:20px 0
+}
+
+.whatsapp{
+width:100%;
+padding:15px;
+border:0;
+background:#315b45;
+color:white;
+text-transform:uppercase;
+letter-spacing:1px
+}
+
+.empty{
+padding:30px 0;
+color:#766
+}
+
+@media(max-width:700px){
+header{padding:13px 4%}
+.hero{
+grid-template-columns:1fr;
+background:var(--ivory);
+padding-top:40px
+}
+.hero-art{
+background:var(--blue);
+min-height:300px
+}
+.hero-art img{height:270px}
+.products{
+grid-template-columns:repeat(2,1fr);
+gap:10px
+}
+.product img{height:180px}
+.section{padding:48px 5%}
+.section-head{
+align-items:start;
+flex-direction:column
+}
+}
+
+@media(max-width:390px){
+.products{grid-template-columns:1fr}
+.product img{height:250px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="topline" id="announcementBar" hidden></div>
+
 <header>
-  <button class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
-  <a class="logo" href="#home">ANIRU<small>FINDS</small></a>
-  <div class="header-actions"><button class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button></div>
+<button class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
+<a class="logo" href="#home">ANIRU<small>FINDS</small></a>
+<div class="header-actions">
+<button class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
+</div>
 </header>
+
 <main>
+
 <section class="hero" id="home">
-  <div><div class="kicker">Jewellery · Accessories · Self-expression</div>
-    <h1>Finds that<br>make a statement.</h1>
-    <p>Not just an accessory. A little piece of your personality. Discover expressive details, everyday favourites and pieces that refuse to blend in.</p>
-    <a class="btn" href="#shop">Explore the collection</a>
-  </div>
-  <div class="hero-art">
-    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery editorial still life">
-    <div class="stamp">Wear it<br>your way</div>
-  </div>
+<div>
+<div class="kicker">Jewellery · Accessories · Self-expression</div>
+<h1>Finds that<br>make a statement.</h1>
+<p>Not just an accessory. A little piece of your personality. Discover expressive details, everyday favourites and pieces that refuse to blend in.</p>
+<a class="btn" href="#shop">Explore the collection</a>
+</div>
+
+<div class="hero-art">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery editorial still life">
+<div class="stamp">Wear it<br>your way</div>
+</div>
 </section>
-<div class="ticker"><span>✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ </span></div>
+
+<div class="ticker">
+<span>✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ </span>
+</div>
+
+<section class="section category-page" id="categoryPage" hidden>
+<div class="category-intro">
+<div>
+<div class="kicker">Explore the collection</div>
+<h2 id="categoryTitle">Category</h2>
+</div>
+<a class="back-link" href="./">← Back to home</a>
+</div>
+<div class="products" id="categoryProducts"></div>
+</section>
+
 <section class="section" id="shop" style="background:var(--butter)">
-  <div class="section-head"><div><div class="kicker">The pieces everyone loves</div><h2>Best Sellers</h2></div><p class="note">Customer favourites, curated for every style.</p></div>
-  <div class="products" id="products"></div>
+<div class="section-head">
+<div>
+<div class="kicker">The pieces everyone loves</div>
+<h2>Best Sellers</h2>
+</div>
+<p class="note">Customer favourites, curated for every style.</p>
+</div>
+<div class="products" id="products"></div>
 </section>
+
 <section class="section story" id="story">
-  <div><div class="kicker" style="color:var(--lavender)">A little about us</div><h2>Made to be<br>your kind of different.</h2>
-  <p>ANIRU FINDS is a space for pieces with personality — from subtle everyday details to bold statement accessories. Curated for every style, every mood and every identity.</p>
-  <p class="note" style="color:#d9c9c5">Add your own founder story here before launch.</p></div>
-  <div class="story-mark">ANIRU<br><span style="font:12px Arial;letter-spacing:8px">FINDS</span><br><span style="font-size:19px">✳</span></div>
+<div>
+<div class="kicker" style="color:var(--lavender)">A little about us</div>
+<h2>Made to be<br>your kind of different.</h2>
+<p>ANIRU FINDS is a space for pieces with personality — from subtle everyday details to bold statement accessories. Curated for every style, every mood and every identity.</p>
+<p class="note" style="color:#d9c9c5">Add your own founder story here before launch.</p>
+</div>
+
+<div class="story-mark">
+ANIRU<br>
+<span style="font:12px Arial;letter-spacing:8px">FINDS</span><br>
+<span style="font-size:19px">✳</span>
+</div>
 </section>
-<section class="section" id="customerLove" style="background:var(--ivory)"><div class="section-head"><div><div class="kicker">Kind words, real moments</div><h2>Customer Love</h2></div><p class="note">A little love from the people who wear ANIRU FINDS.</p></div><div id="reviewsGrid" class="products"></div></section>
-<section class="section" id="quotesSection" style="background:var(--butter);text-align:center"><div class="kicker">A little reminder</div><div id="homepageQuotes" style="max-width:850px;margin:18px auto;font:clamp(22px,4vw,38px) 'Bodoni Moda',Georgia,serif;color:var(--chocolate)"></div></section>
+
+<section class="section" id="customerLove" style="background:var(--ivory)">
+<div class="section-head">
+<div>
+<div class="kicker">Kind words, real moments</div>
+<h2>Customer Love</h2>
+</div>
+<p class="note">A little love from the people who wear ANIRU FINDS.</p>
+</div>
+<div id="reviewsGrid" class="products"></div>
+</section>
+
+<section class="section" id="quotesSection" style="background:var(--butter);text-align:center">
+<div class="kicker">A little reminder</div>
+<div id="homepageQuotes" style="max-width:850px;margin:18px auto;font:clamp(22px,4vw,38px) 'Bodoni Moda',Georgia,serif;color:var(--chocolate)"></div>
+</section>
+
 </main>
-<footer><div><strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong><p>Finds that make a statement.</p></div><div>Questions or custom orders?<br><a href="https://wa.me/919265715007" target="_blank">Chat with us on WhatsApp ↗</a></div><div>Instagram · Shipping · Returns<br><span class="note">Add your Instagram handle and policies before launch.</span></div></footer>
+
+<footer>
+<div>
+<strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong>
+<p>Finds that make a statement.</p>
+</div>
+<div>
+Questions or custom orders?<br>
+<a href="https://wa.me/919265715007" target="_blank">Chat with us on WhatsApp ↗</a>
+</div>
+<div>
+Instagram · Shipping · Returns<br>
+<span class="note">Add your Instagram handle and policies before launch.</span>
+</div>
+</footer>
+
 <div class="drawer menu-drawer" id="menuDrawer" onclick="if(event.target===this)toggleMenu(false)">
- <div class="panel menu-panel"><div class="panel-head"><div><div class="menu-caption">Explore ANIRU FINDS</div><h2>Categories</h2></div><button onclick="toggleMenu(false)" aria-label="Close menu">✕</button></div>
- <nav class="menu-links" id="menuLinks"><a href="#home" onclick="toggleMenu(false)">Home</a><a href="#shop" onclick="filterCategory('All')">Best Sellers</a><a href="#shop" onclick="filterCategory('All Products')">All Products</a><a href="#story" onclick="toggleMenu(false)">Our Story</a><a href="https://wa.me/919265715007" target="_blank">Contact Us ↗</a></nav></div>
+<div class="panel menu-panel">
+<div class="panel-head">
+<div>
+<div class="menu-caption">Explore ANIRU FINDS</div>
+<h2>Categories</h2>
 </div>
+<button onclick="toggleMenu(false)" aria-label="Close menu">✕</button>
+</div>
+
+<nav class="menu-links" id="menuLinks">
+<a href="#home" onclick="toggleMenu(false)">Home</a>
+<a href="./">Best Sellers</a>
+<a href="./?category=__all__">All Products</a>
+<a href="#story" onclick="toggleMenu(false)">Our Story</a>
+<a href="https://wa.me/919265715007" target="_blank">Contact Us ↗</a>
+</nav>
+</div>
+</div>
+
 <div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()">
- <div class="panel"><div class="panel-head"><h2>Your bag</h2><button onclick="toggleCart()" aria-label="Close cart">✕</button></div>
- <div id="cart-items"></div><div class="total"><span>Total</span><span id="total">₹0</span></div>
- <button class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
- <p class="note">Your order request will open in WhatsApp. We'll confirm availability, delivery charges and payment details with you.</p>
- </div>
+<div class="panel">
+<div class="panel-head">
+<h2>Your bag</h2>
+<button onclick="toggleCart()" aria-label="Close cart">✕</button>
 </div>
+<div id="cart-items"></div>
+<div class="total">
+<span>Total</span>
+<span id="total">₹0</span>
+</div>
+<button class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
+<p class="note">Your order request will open in WhatsApp. We'll confirm availability, delivery charges and payment details with you.</p>
+</div>
+</div>
+
 <script>
 const SUPABASE_URL="https://gsqfgeskonuefefjzita.supabase.co";
 const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
+
 let products=[];
 let cart={};
-let activeCategory='All';let customCategories=[];
+let activeCategory='All';
+let customCategories=[];
+
+const requestedCategory=new URLSearchParams(location.search).get('category');
+
 const money=n=>"₹"+n.toLocaleString("en-IN");
+
+function escapeHtml(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function productCard(p){
+return `
+<article class="product">
+<img src="${escapeHtml(p.image_url||'')}" alt="${escapeHtml(p.name)}" loading="lazy">
+${p.product_label?`<div class="kicker">${escapeHtml(p.product_label)}</div>`:''}
+<h3>${escapeHtml(p.name)}</h3>
+<div class="meta">
+<span>${escapeHtml(p.category)}</span>
+<strong>${money(Number(p.price))}</strong>
+</div>
+${Number(p.stock_quantity)>0
+?`<button onclick="add('${p.id}')">Add to bag +</button>`
+:'<span class="sold-out">Out of stock</span>'}
+</article>`;
+}
+
 function renderProducts(){
- const visible=products.filter(p=>p.stock_quantity>0 && (activeCategory==='All' ? p.is_best_seller : (activeCategory==='All Products' || p.category===activeCategory)));
- document.getElementById("products").innerHTML=visible.length?visible.map(p=>`<article class="product"><img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy">${p.product_label?`<div class="kicker">${escapeHtml(p.product_label)}</div>`:''}<h3>${escapeHtml(p.name)}</h3><div class="meta"><span>${escapeHtml(p.category)}</span><strong>${money(Number(p.price))}</strong></div><button onclick="add('${p.id}')">Add to bag +</button></article>`).join(""):'<p class="note">Our collection is being updated. Please check back soon.</p>';
+const visible=products.filter(p=>
+Number(p.stock_quantity)>0 && p.is_best_seller
+);
+
+document.getElementById("products").innerHTML=
+visible.length
+?visible.map(productCard).join("")
+:'<p class="note">Our collection is being updated. Please check back soon.</p>';
 }
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function renderCategoryPage(){
+const page=document.getElementById('categoryPage');
+const isCategory=!!requestedCategory;
+
+['home','shop','story','customerLove','quotesSection'].forEach(id=>{
+const el=document.getElementById(id);
+if(el)el.hidden=isCategory;
+});
+
+page.hidden=!isCategory;
+
+if(!isCategory)return;
+
+const title=requestedCategory==='__all__'
+?'All Products'
+:requestedCategory;
+
+document.title=`${title} | ANIRU FINDS`;
+
+document.getElementById('categoryTitle').textContent=title;
+
+const matches=products.filter(p=>
+requestedCategory==='__all__'||p.category===requestedCategory
+);
+
+const grid=document.getElementById('categoryProducts');
+
+grid.innerHTML=matches.length
+?matches.map(productCard).join('')
+:`<div class="empty">
+<h3 style="font:25px Georgia;color:var(--chocolate)">Nothing here just yet.</h3>
+<p class="note">We haven't added any ${escapeHtml(title.toLowerCase())} yet. Please check back soon.</p>
+</div>`;
+}
+
 async function loadProducts(){
- try{
-  const sr=await fetch(SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
-  if(sr.ok){const sd=await sr.json();if(sd[0]){const a=document.getElementById('announcementBar');a.textContent=sd[0].announcement||'';a.hidden=!(sd[0].announcement_on&&sd[0].announcement);customCategories=Array.isArray(sd[0].categories)?sd[0].categories:[];const nav=document.getElementById('menuLinks');nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());customCategories.forEach(c=>{const link=document.createElement('a');link.href='#shop';link.textContent=c;link.dataset.dynamicCategory='1';link.addEventListener('click',()=>filterCategory(c));nav.insertBefore(link,nav.querySelector('a[href="#story"]'));});}}
-  const r=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(!r.ok)throw new Error('Could not load products');products=await r.json();renderProducts();await loadHomeContent();
- }catch(e){document.getElementById('products').innerHTML='<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';}
+try{
+
+const headers={
+apikey:SUPABASE_KEY,
+Authorization:'Bearer '+SUPABASE_KEY
+};
+
+const sr=await fetch(
+SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',
+{headers}
+);
+
+if(sr.ok){
+const sd=await sr.json();
+
+if(sd[0]){
+const a=document.getElementById('announcementBar');
+a.textContent=sd[0].announcement||'';
+a.hidden=!(sd[0].announcement_on&&sd[0].announcement);
+
+customCategories=Array.isArray(sd[0].categories)
+?sd[0].categories
+:[];
+
+const nav=document.getElementById('menuLinks');
+
+nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());
+
+customCategories.forEach(c=>{
+const link=document.createElement('a');
+link.href='./?category='+encodeURIComponent(c);
+link.textContent=c;
+link.dataset.dynamicCategory='1';
+nav.insertBefore(link,nav.querySelector('a[href="#story"]'));
+});
 }
+}
+
+const r=await fetch(
+SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',
+{headers}
+);
+
+if(!r.ok)throw new Error('Could not load products');
+
+products=await r.json();
+
+renderProducts();
+renderCategoryPage();
+
+await loadHomeContent();
+
+}catch(e){
+document.getElementById('products').innerHTML=
+'<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';
+}
+}
+
 async function loadHomeContent(){
- const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
- try{const [qr,rr]=await Promise.all([fetch(SUPABASE_URL+'/rest/v1/homepage_quotes?select=quote,sort_order&is_active=eq.true&order=sort_order.asc',{headers}),fetch(SUPABASE_URL+'/rest/v1/customer_reviews?select=review_text,image_url,sort_order&is_active=eq.true&order=sort_order.asc',{headers})]);
- if(qr.ok){const qs=await qr.json();document.getElementById('homepageQuotes').innerHTML=qs.length?qs.map(q=>`<p>“${escapeHtml(q.quote)}”</p>`).join(''):'<p>Find your own kind of statement.</p>';}
- if(rr.ok){const rs=await rr.json();document.getElementById('reviewsGrid').innerHTML=rs.length?rs.map(r=>`<article class="product"><img src="${escapeHtml(r.image_url||'')}" alt="Customer review" loading="lazy"><div class="review-caption">${escapeHtml(r.review_text||'')}</div></article>`).join(''):'<p class="note">Customer stories coming soon.</p>';}
- }catch(e){console.warn('Homepage content could not load',e)}
+const headers={
+apikey:SUPABASE_KEY,
+Authorization:'Bearer '+SUPABASE_KEY
+};
+
+try{
+
+const [qr,rr]=await Promise.all([
+fetch(
+SUPABASE_URL+'/rest/v1/homepage_quotes?select=quote,sort_order&is_active=eq.true&order=sort_order.asc',
+{headers}
+),
+fetch(
+SUPABASE_URL+'/rest/v1/customer_reviews?select=review_text,image_url,sort_order&is_active=eq.true&order=sort_order.asc',
+{headers}
+)
+]);
+
+if(qr.ok){
+const qs=await qr.json();
+
+document.getElementById('homepageQuotes').innerHTML=
+qs.length
+?qs.map(q=>`<p>“${escapeHtml(q.quote)}”</p>`).join('')
+:'<p>Find your own kind of statement.</p>';
 }
-function add(id){const p=products.find(x=>x.id===id);if(!p||cart[id]>=Number(p.stock_quantity)){alert('That is the available stock for this item.');return}cart[id]=(cart[id]||0)+1;renderCart();toggleCart(true)}
-function toggleMenu(force){document.getElementById('menuDrawer').classList.toggle('open',force===undefined?!document.getElementById('menuDrawer').classList.contains('open'):force)}
-function filterCategory(c){activeCategory=c;document.querySelector('#shop h2').textContent=c==='All'?'Best Sellers':c==='All Products'?'All Products':c;toggleMenu(false);renderProducts();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
-function toggleCart(force){document.getElementById("drawer").classList.toggle("open",force===undefined?!document.getElementById("drawer").classList.contains("open"):force)}
+
+if(rr.ok){
+const rs=await rr.json();
+
+document.getElementById('reviewsGrid').innerHTML=
+rs.length
+?rs.map(r=>`
+<article class="product">
+<img src="${escapeHtml(r.image_url||'')}" alt="Customer review" loading="lazy">
+<div class="review-caption">${escapeHtml(r.review_text||'')}</div>
+</article>
+`).join('')
+:'<p class="note">Customer stories coming soon.</p>';
+}
+
+}catch(e){
+console.warn('Homepage content could not load',e);
+}
+}
+
+function add(id){
+const p=products.find(x=>x.id===id);
+
+if(!p||cart[id]>=Number(p.stock_quantity)){
+alert('That is the available stock for this item.');
+return;
+}
+
+cart[id]=(cart[id]||0)+1;
+renderCart();
+toggleCart(true);
+}
+
+function toggleMenu(force){
+document.getElementById('menuDrawer').classList.toggle(
+'open',
+force===undefined
+?!document.getElementById('menuDrawer').classList.contains('open')
+:force
+);
+}
+
+function toggleCart(force){
+document.getElementById("drawer").classList.toggle(
+"open",
+force===undefined
+?!document.getElementById("drawer").classList.contains("open")
+:force
+);
+}
+
 function renderCart(){
- const entries=Object.entries(cart).filter(([id,q])=>q>0);
- document.getElementById("count").textContent=entries.reduce((s,[id,q])=>s+q,0);
- document.getElementById("cart-items").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div><strong>${escapeHtml(p.name)}</strong><br>${money(Number(p.price))} each</div><div class="qty"><button onclick="change('${id}',-1)">−</button>${q}<button onclick="change('${id}',1)">+</button></div></div>`}).join(""):'<div class="empty">Your bag is waiting for something lovely.</div>';
- document.getElementById("total").textContent=money(entries.reduce((s,[id,q])=>s+Number(products.find(x=>x.id==id).price)*q,0));
+const entries=Object.entries(cart).filter(([id,q])=>q>0);
+
+document.getElementById("count").textContent=
+entries.reduce((s,[id,q])=>s+q,0);
+
+document.getElementById("cart-items").innerHTML=
+entries.length
+?entries.map(([id,q])=>{
+let p=products.find(x=>x.id==id);
+
+return `
+<div class="cart-row">
+<div>
+<strong>${escapeHtml(p.name)}</strong><br>
+${money(Number(p.price))} each
+</div>
+<div class="qty">
+<button onclick="change('${id}',-1)">−</button>
+${q}
+<button onclick="change('${id}',1)">+</button>
+</div>
+</div>`;
+}).join('')
+:'<div class="empty">Your bag is waiting for something lovely.</div>';
+
+document.getElementById("total").textContent=
+money(entries.reduce((s,[id,q])=>
+s+Number(products.find(x=>x.id==id).price)*q,0
+));
 }
-function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+
+function change(id,d){
+cart[id]=(cart[id]||0)+d;
+
+if(cart[id]<=0)delete cart[id];
+
+renderCart();
+}
+
 function checkout(){
- const entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert("Your bag is empty.");return}
- let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `${p.name} x ${q} — ${money(Number(p.price)*q)}`});
- let total=entries.reduce((s,[id,q])=>s+Number(products.find(x=>x.id==id).price)*q,0);
- let msg=`Hi ANIRU FINDS! I'd like to place an order:\n\n${lines.join("\n")}\n\nEstimated total: ${money(total)}\n\nMy name:\nDelivery address:\nPincode:\n`;
- window.open("https://wa.me/919265715007?text="+encodeURIComponent(msg),"_blank");
+const entries=Object.entries(cart).filter(([id,q])=>q>0);
+
+if(!entries.length){
+alert("Your bag is empty.");
+return;
 }
+
+let lines=entries.map(([id,q])=>{
+let p=products.find(x=>x.id==id);
+return `${p.name} x ${q} — ${money(Number(p.price)*q)}`;
+});
+
+let total=entries.reduce((s,[id,q])=>
+s+Number(products.find(x=>x.id==id).price)*q,0
+);
+
+let msg=`Hi ANIRU FINDS! I'd like to place an order:
+
+${lines.join("\n")}
+
+Estimated total: ${money(total)}
+
+My name:
+Delivery address:
+Pincode:
+`;
+
+window.open(
+"https://wa.me/919265715007?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+
 renderCart();
 loadProducts();
 </script>
-</body></html>
+
+</body>
+</html>
