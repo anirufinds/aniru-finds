@@ -205,8 +205,8 @@ grid-template-columns:repeat(3,1fr);
 gap:22px
 }
 
-.category-page{
-min-height:65vh;
+.category-page,.product-page{
+min-height:70vh;
 background:var(--ivory)
 }
 
@@ -224,6 +224,7 @@ display:inline-block;
 padding:10px 14px;
 border:1px solid var(--chocolate);
 color:var(--chocolate);
+background:transparent;
 font-size:12px;
 letter-spacing:1px;
 text-transform:uppercase
@@ -244,14 +245,32 @@ font-size:11px
 .product{
 background:#fffaf3;
 padding:12px;
-border:1px solid #e6ddd2
+border:1px solid #e6ddd2;
+position:relative
+}
+
+.product-img-wrap{
+position:relative
+}
+
+.photo-badge{
+position:absolute;
+right:8px;
+bottom:8px;
+background:rgba(67,47,46,.85);
+color:var(--ivory);
+font-size:10px;
+letter-spacing:1px;
+padding:4px 8px;
+text-transform:uppercase
 }
 
 .product img{
 width:100%;
 height:245px;
 object-fit:cover;
-background:#e5ddd2
+background:#e5ddd2;
+display:block
 }
 
 .product h3{
@@ -259,6 +278,15 @@ font:22px Georgia;
 color:var(--chocolate);
 font-weight:normal;
 margin:13px 0 5px
+}
+
+.product-link{
+cursor:pointer;
+display:block
+}
+
+.product-link:hover h3{
+text-decoration:underline
 }
 
 .product .meta{
@@ -284,6 +312,130 @@ font-size:11px
 background:var(--chocolate);
 color:white
 }
+
+/* Dedicated Product Detail Page */
+.product-detail-layout{
+display:grid;
+grid-template-columns:1.1fr 1fr;
+gap:45px;
+align-items:start;
+margin-top:24px
+}
+
+.gallery-main{
+position:relative;
+background:#fffaf3;
+border:1px solid #e6ddd2;
+padding:12px
+}
+
+.gallery-main img{
+width:100%;
+height:520px;
+object-fit:cover;
+background:#e5ddd2;
+display:block;
+cursor:zoom-in
+}
+
+.zoom-hint{
+position:absolute;
+right:20px;
+bottom:20px;
+background:rgba(255,249,233,.92);
+color:var(--chocolate);
+border:1px solid var(--chocolate);
+padding:6px 10px;
+font-size:11px;
+letter-spacing:1px;
+text-transform:uppercase;
+pointer-events:none
+}
+
+.gallery-thumbs{
+display:flex;
+gap:10px;
+margin-top:12px;
+flex-wrap:wrap
+}
+
+.gallery-thumbs button{
+padding:0;
+border:2px solid transparent;
+background:none;
+width:76px;
+height:76px;
+overflow:hidden
+}
+
+.gallery-thumbs button.active{
+border-color:var(--chocolate)
+}
+
+.gallery-thumbs img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block
+}
+
+.detail-info{
+padding-top:6px
+}
+
+.detail-price{
+font-size:24px;
+font-weight:bold;
+color:var(--chocolate);
+margin:12px 0 20px
+}
+
+.detail-desc{
+font-size:15px;
+line-height:1.8;
+color:#55464a;
+white-space:pre-line;
+margin-bottom:28px;
+border-top:1px solid #e4d9cc;
+padding-top:18px
+}
+
+/* Fullscreen Image Lightbox */
+.lightbox{
+position:fixed;
+inset:0;
+background:rgba(20,14,14,.92);
+display:none;
+align-items:center;
+justify-content:center;
+padding:24px;
+z-index:40
+}
+
+.lightbox.open{display:flex}
+
+.lightbox img{
+max-width:90vw;
+max-height:86vh;
+object-fit:contain;
+border:8px solid var(--ivory)
+}
+
+.lb-btn{
+position:fixed;
+background:var(--ivory);
+color:var(--chocolate);
+border:1px solid var(--chocolate);
+width:44px;
+height:44px;
+font-size:22px;
+display:grid;
+place-items:center
+}
+
+.lb-close{top:20px;right:20px}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
 
 .note{
 font-size:12px;
@@ -470,6 +622,13 @@ align-items:start;
 flex-direction:column
 }
 .story{grid-template-columns:1fr}
+.product-detail-layout{
+grid-template-columns:1fr;
+gap:24px
+}
+.gallery-main img{height:360px}
+.lb-prev{left:10px}
+.lb-next{right:10px}
 }
 
 @media(max-width:390px){
@@ -517,6 +676,13 @@ flex-direction:column
 <a class="back-link" href="./">← Back to home</a>
 </div>
 <div class="products" id="categoryProducts"></div>
+</section>
+
+<section class="section product-page" id="productPage" hidden>
+<div class="category-intro">
+<button type="button" class="back-link" onclick="goBackFromProduct()">← Back</button>
+</div>
+<div id="productDetailContent"></div>
 </section>
 
 <section class="section" id="shop" style="background:var(--butter)">
@@ -614,6 +780,13 @@ Instagram · Shipping · Returns<br>
 </div>
 </div>
 
+<div class="lightbox" id="imageLightbox" onclick="if(event.target===this)closeLightbox()">
+<button type="button" class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Close image">✕</button>
+<button type="button" class="lb-btn lb-prev" id="lbPrev" onclick="stepLightbox(-1)" aria-label="Previous image">‹</button>
+<img id="lightboxImg" src="" alt="Enlarged product photo">
+<button type="button" class="lb-btn lb-next" id="lbNext" onclick="stepLightbox(1)" aria-label="Next image">›</button>
+</div>
+
 <script>
 const SUPABASE_URL="https://gsqfgeskonuefefjzita.supabase.co";
 const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
@@ -621,8 +794,12 @@ const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 let products=[];
 let cart={};
 let customCategories=[];
+let activeGalleryImages=[];
+let activeImageIndex=0;
 
-const requestedCategory=new URLSearchParams(location.search).get('category');
+const urlParams=new URLSearchParams(location.search);
+const requestedCategory=urlParams.get('category');
+const requestedProductId=urlParams.get('product');
 
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
@@ -636,7 +813,7 @@ return String(s??'').replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
-function normalizeCategories(raw){
+function normalizeList(raw){
 if(Array.isArray(raw)){
 return raw.map(x=>String(x||'').trim()).filter(Boolean);
 }
@@ -649,9 +826,16 @@ if(Array.isArray(parsed)){
 return parsed.map(x=>String(x||'').trim()).filter(Boolean);
 }
 }catch(_){}
-return trimmed.split(',').map(x=>x.trim()).filter(Boolean);
+return trimmed.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
 }
 return[];
+}
+
+function getProductImages(p){
+const primary=normalizeList(p.image_url);
+const extra=normalizeList(p.images||p.image_urls||p.gallery);
+const merged=[...primary,...extra];
+return [...new Set(merged)];
 }
 
 function renderMenuCategories(cats){
@@ -676,20 +860,150 @@ nav.appendChild(link);
 }
 
 function productCard(p){
+const safeId=escapeHtml(p.id);
+const imgs=getProductImages(p);
+const cover=imgs[0]||'';
+const productHref='./?product='+encodeURIComponent(p.id)+(requestedCategory?'&from='+encodeURIComponent(requestedCategory):'');
+
 return `
 <article class="product">
-<img src="${escapeHtml(p.image_url||'')}" alt="${escapeHtml(p.name)}" loading="lazy">
-${p.product_label?`<div class="kicker">${escapeHtml(p.product_label)}</div>`:''}
+<a class="product-link" href="${productHref}">
+<div class="product-img-wrap">
+<img src="${escapeHtml(cover)}" alt="${escapeHtml(p.name)}" loading="lazy">
+${imgs.length>1?`<span class="photo-badge">${imgs.length} photos</span>`:''}
+</div>
+${p.product_label?`<div class="kicker" style="margin-top:10px">${escapeHtml(p.product_label)}</div>`:''}
 <h3>${escapeHtml(p.name)}</h3>
+</a>
 <div class="meta">
 <span>${escapeHtml(p.category||'')}</span>
 <strong>${money(Number(p.price))}</strong>
 </div>
 ${Number(p.stock_quantity)>0
-?`<button type="button" onclick="add('${escapeHtml(p.id)}')">Add to bag +</button>`
+?`<button type="button" onclick="add('${safeId}')">Add to bag +</button>`
 :'<span class="sold-out">Out of stock</span>'}
 </article>`;
 }
+
+function setActiveGalleryImage(index){
+if(!activeGalleryImages.length)return;
+activeImageIndex=(index+activeGalleryImages.length)%activeGalleryImages.length;
+
+const mainImg=document.getElementById('detailMainImg');
+if(mainImg){
+mainImg.src=activeGalleryImages[activeImageIndex];
+}
+
+document.querySelectorAll('#detailThumbs button').forEach((btn,idx)=>{
+btn.classList.toggle('active',idx===activeImageIndex);
+});
+}
+
+function openLightbox(index){
+if(!activeGalleryImages.length)return;
+if(typeof index==='number')activeImageIndex=index;
+const lb=document.getElementById('imageLightbox');
+const img=document.getElementById('lightboxImg');
+img.src=activeGalleryImages[activeImageIndex];
+
+const hasMultiple=activeGalleryImages.length>1;
+document.getElementById('lbPrev').hidden=!hasMultiple;
+document.getElementById('lbNext').hidden=!hasMultiple;
+
+lb.classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+function stepLightbox(dir){
+if(!activeGalleryImages.length)return;
+setActiveGalleryImage(activeImageIndex+dir);
+document.getElementById('lightboxImg').src=activeGalleryImages[activeImageIndex];
+}
+
+function closeLightbox(){
+document.getElementById('imageLightbox').classList.remove('open');
+document.body.style.overflow='';
+}
+
+function goBackFromProduct(){
+const fromCat=urlParams.get('from');
+if(fromCat){
+location.href='./?category='+encodeURIComponent(fromCat);
+}else if(document.referrer && document.referrer.indexOf(location.host)!==-1){
+history.back();
+}else{
+location.href='./';
+}
+}
+
+function renderProductPage(){
+const page=document.getElementById('productPage');
+const isProduct=Boolean(requestedProductId);
+page.hidden=!isProduct;
+if(!isProduct)return;
+
+const container=document.getElementById('productDetailContent');
+const p=products.find(x=>String(x.id)===String(requestedProductId));
+
+if(!p){
+container.innerHTML=`
+<div class="empty">
+<h2 style="font-size:32px">Product not found.</h2>
+<p class="note">This piece may have been moved or sold out.</p>
+<a class="btn" href="./">Back to collection</a>
+</div>`;
+return;
+}
+
+document.title=`${p.name} | ANIRU FINDS`;
+activeGalleryImages=getProductImages(p);
+activeImageIndex=0;
+
+const mainSrc=activeGalleryImages[0]||'';
+const thumbsHtml=activeGalleryImages.length>1
+?`<div class="gallery-thumbs" id="detailThumbs">
+${activeGalleryImages.map((src,i)=>`
+<button type="button" class="${i===0?'active':''}" onclick="setActiveGalleryImage(${i})" aria-label="View photo ${i+1}">
+<img src="${escapeHtml(src)}" alt="${escapeHtml(p.name)} photo ${i+1}">
+</button>`).join('')}
+</div>`
+:'';
+
+const descText=(p.description&&p.description.trim())
+?p.description.trim()
+:'Handpicked statement piece from ANIRU FINDS. Message us on WhatsApp for sizing, styling, or custom details.';
+
+container.innerHTML=`
+<div class="product-detail-layout">
+<div>
+<div class="gallery-main">
+<img id="detailMainImg" src="${escapeHtml(mainSrc)}" alt="${escapeHtml(p.name)}" onclick="openLightbox()">
+<span class="zoom-hint">Click image to enlarge</span>
+</div>
+${thumbsHtml}
+</div>
+<div class="detail-info">
+<div class="kicker">${escapeHtml([p.category,p.product_label].filter(Boolean).join(' · '))}</div>
+<h1 style="font-size:clamp(34px,4.5vw,54px);margin:12px 0">${escapeHtml(p.name)}</h1>
+<div class="detail-price">${money(Number(p.price))}</div>
+<div class="detail-desc">${escapeHtml(descText)}</div>
+${Number(p.stock_quantity)>0
+?`<button type="button" class="btn" style="width:100%;padding:16px" onclick="add('${escapeHtml(p.id)}')">Add to bag +</button>`
+:'<span class="sold-out">Out of stock</span>'}
+</div>
+</div>`;
+}
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'){
+closeLightbox();
+toggleMenu(false);
+toggleCart(false);
+}else if(document.getElementById('imageLightbox').classList.contains('open')){
+if(e.key==='ArrowRight')stepLightbox(1);
+if(e.key==='ArrowLeft')stepLightbox(-1);
+}
+});
 
 function renderProducts(){
 const visible=products.filter(p=>
@@ -704,15 +1018,9 @@ visible.length
 
 function renderCategoryPage(){
 const page=document.getElementById('categoryPage');
-const isCategory=Boolean(requestedCategory);
-
-['home','shop','story','customerLove','quotesSection','ticker','announcementBar','siteFooter'].forEach(id=>{
-const el=document.getElementById(id);
-if(el)el.hidden=isCategory;
-});
+const isCategory=Boolean(requestedCategory) && !requestedProductId;
 
 page.hidden=!isCategory;
-
 if(!isCategory)return;
 
 const title=requestedCategory==='__all__'
@@ -734,7 +1042,17 @@ grid.innerHTML=matches.length
 :'<p class="empty">No products available in this category yet.</p>';
 }
 
+function updateSectionVisibility(){
+const hideHome=Boolean(requestedCategory || requestedProductId);
+['home','shop','story','customerLove','quotesSection','ticker','announcementBar','siteFooter'].forEach(id=>{
+const el=document.getElementById(id);
+if(el)el.hidden=hideHome;
+});
+}
+
 async function loadProducts(){
+updateSectionVisibility();
+
 const headers={
 apikey:SUPABASE_KEY,
 Authorization:'Bearer '+SUPABASE_KEY
@@ -751,9 +1069,11 @@ const sd=await sr.json();
 if(sd[0]){
 const a=document.getElementById('announcementBar');
 a.textContent=sd[0].announcement||'';
+if(!requestedCategory && !requestedProductId){
 a.hidden=!(sd[0].announcement_on && sd[0].announcement);
+}
 
-customCategories=normalizeCategories(sd[0].categories);
+customCategories=normalizeList(sd[0].categories);
 renderMenuCategories(customCategories);
 }
 }
@@ -763,7 +1083,7 @@ console.warn('Store settings could not load',e);
 
 try{
 const r=await fetch(
-SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',
+SUPABASE_URL+'/rest/v1/products?select=*&order=created_at.desc',
 {headers}
 );
 
@@ -773,8 +1093,9 @@ products=await r.json();
 
 renderProducts();
 renderCategoryPage();
+renderProductPage();
 
-if(!requestedCategory){
+if(!requestedCategory && !requestedProductId){
 await loadHomeContent();
 }
 }catch(e){
@@ -782,6 +1103,8 @@ document.getElementById('products').innerHTML=
 '<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';
 document.getElementById('categoryProducts').innerHTML=
 '<p class="note">Products are temporarily unavailable. Please try again shortly.</p>';
+document.getElementById('productDetailContent').innerHTML=
+'<p class="note">Product details are temporarily unavailable. Please try again shortly.</p>';
 }
 }
 
