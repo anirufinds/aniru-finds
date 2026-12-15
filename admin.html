@@ -2,7 +2,7 @@
 <div class="card"><h2>Customer reviews</h2><p class="muted">Upload customer review screenshots or photos and add a caption.</p><label>Review image</label><input id="reviewPhoto" type="file" accept="image/*"><label>Review text / caption</label><textarea id="reviewText" rows="2" maxlength="500" placeholder="What our customer said…"></textarea><div class="row"><div><label>Display order</label><input id="reviewOrder" type="number" value="0"></div><div><label>Show on homepage</label><select id="reviewActive"><option value="true">Yes</option><option value="false">No</option></select></div></div><input type="hidden" id="reviewId"><button id="saveReview">Upload review</button><button type="button" class="secondary" id="clearReview">Clear</button><div id="reviewList"></div></div>
 <div class="card"><h2>Live inventory</h2><div id="list">Loading…</div></div></section></main><script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const URL='https://gsqfgeskonuefefjzita.supabase.co';const KEY='sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy';const ADMIN='aniru.closet@gmail.com';const db=createClient(URL,KEY);const $=id=>document.getElementById(id);let categories=[];let settings={announcement:'',announcement_on:false};let existingImages=[];let pendingFiles=[];
+const URL='https://gsqfgeskonuefefjzita.supabase.co';const KEY='sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy';const ADMIN='aniru.closet@gmail.com';const db=createClient(URL,KEY);const $=id=>document.getElementById(id);let categories=[];let settings={announcement:'',announcement_on:false};let existingImages=[];let pendingFiles=[];let previewUrls=[];
 function notice(s){$('notice').textContent=s;$('notice').classList.remove('hidden')}function clearNotice(){$('notice').classList.add('hidden')}
 async function sessionCheck(){const {data:{session}}=await db.auth.getSession();if(session&&session.user.email?.toLowerCase()===ADMIN){$('login').classList.add('hidden');$('app').classList.remove('hidden');await load()}else{$('app').classList.add('hidden');$('login').classList.remove('hidden');if(session)await db.auth.signOut()}}
 $('send').onclick=async()=>{clearNotice();const email=$('email').value.trim().toLowerCase();if(email!==ADMIN){notice('This email is not authorised for this store.');return}const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});notice(error?error.message:'Sign-in link sent! Check your inbox (and spam folder), then open the link on this device.')};db.auth.onAuthStateChange(()=>setTimeout(sessionCheck,300));$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
@@ -17,11 +17,21 @@ if(p?.image_url&&!list.includes(String(p.image_url).trim()))list.unshift(String(
 return [...new Set(list)];
 }
 
+function clearPreviewUrls(){
+previewUrls.forEach(u=>window.URL.revokeObjectURL(u));
+previewUrls=[];
+}
+
 function renderPhotoPreview(){
+clearPreviewUrls();
 const box=$('photoPreview');
 const combined=[
 ...existingImages.map((url,i)=>({kind:'existing',url,label:i===0?'Cover':'Saved'})),
-...pendingFiles.map((file,i)=>({kind:'new',url:URL.createObjectURL(file),label:'New',index:i}))
+...pendingFiles.map((file,i)=>{
+const blobUrl=window.URL.createObjectURL(file);
+previewUrls.push(blobUrl);
+return {kind:'new',url:blobUrl,label:'New',index:i};
+})
 ];
 if(!combined.length){box.innerHTML='';return}
 box.innerHTML=combined.map((item,idx)=>`
@@ -84,7 +94,7 @@ uploadedUrls.push(db.storage.from('product-images').getPublicUrl(path).data.publ
 const finalImages=[...existingImages,...uploadedUrls];
 if(!finalImages.length)throw new Error('Please select at least one product photo.');
 
-const row={
+const baseRow={
 name:$('name').value.trim(),
 description:$('description').value.trim(),
 price:Number($('price').value),
@@ -92,15 +102,32 @@ category:$('category').value,
 product_label:$('productLabel').value||null,
 stock_quantity:Number($('stock').value),
 is_best_seller:$('bestSeller').checked,
-image_url:finalImages[0],
-images:finalImages
+image_url:finalImages[0]
 };
 
+const fullRow={...baseRow,images:finalImages};
+
 if(id){
-const {error}=await db.from('products').update(row).eq('id',id);
+let {error}=await db.from('products').update(fullRow).eq('id',id);
+if(error && /column.*images|images.*column/i.test(error.message)){
+({error}=await db.from('products').update(baseRow).eq('id',id));
+if(error)throw error;
+reset();
+notice('Saved cover photo, but add the "images" column in Supabase SQL Editor so extra photos are stored.');
+await load();
+return;
+}
 if(error)throw error;
 }else{
-const {error}=await db.from('products').insert(row);
+let {error}=await db.from('products').insert(fullRow);
+if(error && /column.*images|images.*column/i.test(error.message)){
+({error}=await db.from('products').insert(baseRow));
+if(error)throw error;
+reset();
+notice('Saved cover photo, but add the "images" column in Supabase SQL Editor so extra photos are stored.');
+await load();
+return;
+}
 if(error)throw error;
 }
 
