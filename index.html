@@ -1,889 +1,939 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANIRU FINDS | Finds that make a statement</title>
-<meta name="claude:search" content="Storefront for ANIRU FINDS, a jewellery and accessories brand. Browse best sellers and categories, add pieces to a bag, and send the order on WhatsApp. Warm editorial look in ivory, butter yellow, blue and chocolate with Bodoni serif headings.">
-
-<meta name="description" content="ANIRU FINDS: jewellery and accessories that make a statement. Order on WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#512832">
+<meta name="description" content="ANIRU FINDS — trendy, expressive jewellery and accessories for every style.">
+<title>ANIRU FINDS — Finds that make a statement</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&display=swap');
+
 :root{
-  --ivory:#fff9e9;
-  --butter:#feefb8;
-  --blue:#c4dae8;
-  --chocolate:#432f2e;
-  --burgundy:#74334f;
-  --lavender:#c9b6dc;
-  --rose:#e7a9c1;
-  --ink:#292929;
-  --taupe:#b7a99a;
-  --display:"Bodoni Moda", Georgia, serif;
-  --body:Arial, Helvetica, sans-serif;
-  --accent:Georgia, serif;
+--ivory:#fff9e9;
+--butter:#feefb8;
+--blue:#c4dae8;
+--chocolate:#432f2e;
+--burgundy:#74334f;
+--lavender:#c9b6dc;
+--rose:#e7a9c1;
+--ink:#292929;
+--taupe:#b7a99a
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{
-  margin:0;background:var(--ivory);color:var(--ink);
-  font-family:var(--body);font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-}
-body.locked{overflow:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--burgundy);outline-offset:2px}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;color:var(--chocolate)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.hidden{display:none !important}
 
-/* Announcement */
-#announcementBar{
-  background:var(--burgundy);color:var(--ivory);text-align:center;
-  padding:9px 16px;font-size:14px;font-family:var(--accent);
+h1,h2,.category{
+font-family:'Bodoni Moda',Georgia,serif;
+font-weight:400;
+text-shadow:none;
+-webkit-text-stroke:0;
+background:none;
 }
 
-/* Header */
+.topline{
+background:var(--chocolate);
+color:var(--ivory);
+text-align:center;
+padding:9px 12px;
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase
+}
+
 header{
-  position:sticky;top:0;z-index:40;background:var(--ivory);
-  border-bottom:1px solid var(--taupe);
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  padding:12px 24px;
+display:grid;
+grid-template-columns:1fr auto 1fr;
+align-items:center;
+padding:16px 5%;
+border-bottom:1px solid #ddd2c6;
+gap:16px;
+position:sticky;
+top:0;
+background:var(--ivory);
+z-index:5
 }
-.icon-btn{
-  background:none;border:0;color:var(--chocolate);font-size:26px;line-height:1;
-  padding:6px 8px;justify-self:start;
+
+.menu-button{
+justify-self:start;
+border:0;
+background:transparent;
+color:var(--chocolate);
+padding:8px;
+font-size:25px;
+line-height:1
 }
-.bag-btn{
-  justify-self:end;background:var(--chocolate);color:var(--ivory);
-  border:0;border-radius:999px;padding:9px 18px;font-size:15px;
-}
-.bag-btn:hover{background:var(--burgundy)}
+
 .logo{
-  text-decoration:none;text-align:center;font-family:var(--accent);
-  color:var(--chocolate);line-height:1;display:block;
+justify-self:center;
+font-family:Georgia,serif;
+font-size:25px;
+letter-spacing:3px;
+color:var(--chocolate);
+font-weight:bold
 }
-.logo b{display:block;font-size:22px;letter-spacing:.32em;font-weight:700;padding-left:.32em}
-.logo span{display:block;font-size:12px;letter-spacing:.5em;margin-top:4px;padding-left:.5em;color:var(--burgundy)}
 
-/* Buttons */
-.btn{
-  display:inline-block;background:var(--burgundy);color:var(--ivory);
-  text-decoration:none;border:2px solid var(--burgundy);border-radius:999px;
-  padding:13px 28px;font-size:16px;transition:background .2s,color .2s;
+.logo small{
+display:block;
+text-align:center;
+font:10px Arial;
+letter-spacing:6px;
+margin-top:3px
 }
-.btn:hover{background:transparent;color:var(--burgundy)}
 
-/* Hero */
-#home{padding:56px 0 72px}
+.header-actions{justify-self:end}
+
+.cart-button,.btn{
+border:0;
+background:var(--chocolate);
+color:var(--ivory);
+padding:12px 18px;
+border-radius:2px;
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase;
+display:inline-block
+}
+
 .hero{
-  display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+padding:55px 5% 60px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+background:linear-gradient(90deg,var(--ivory) 0 58%,var(--blue) 58% 100%)
 }
-.kicker{font-family:var(--accent);font-style:italic;font-size:18px;color:var(--burgundy);margin:0 0 14px}
-.hero h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.01em}
-.hero p.lead{font-size:18px;max-width:46ch;margin:22px 0 32px}
-.hero-art{position:relative;justify-self:center;width:100%;max-width:440px}
-.hero-photo{
-  border:12px solid var(--ivory);box-shadow:14px 14px 0 var(--lavender);
-  background:var(--butter);aspect-ratio:5/6;object-fit:cover;width:100%;
+
+.kicker{
+font-size:11px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--chocolate)
 }
+
+h1{
+font:clamp(45px,7vw,88px)/.95 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate);
+font-weight:normal;
+margin:18px 0
+}
+
+.hero p{
+max-width:430px;
+line-height:1.7;
+color:#55464a;
+font-size:15px
+}
+
+.hero-art{
+min-height:380px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative
+}
+
+.hero-art img{
+width:min(85%,420px);
+height:360px;
+object-fit:cover;
+border:12px solid var(--ivory);
+box-shadow:12px 12px 0 var(--lavender)
+}
+
 .stamp{
-  position:absolute;left:-34px;bottom:-30px;width:124px;height:124px;border-radius:50%;
-  background:var(--rose);color:var(--chocolate);border:2px dashed var(--chocolate);
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  font-family:var(--accent);font-style:italic;font-size:15px;line-height:1.2;
-  padding:18px;transform:rotate(-14deg);
+position:absolute;
+right:0;
+bottom:12px;
+background:var(--chocolate);
+color:var(--ivory);
+padding:18px;
+border-radius:50%;
+width:105px;
+height:105px;
+display:grid;
+place-items:center;
+text-align:center;
+font:italic 15px Georgia;
+transform:rotate(10deg)
 }
 
-/* Ticker */
-#ticker{
-  background:var(--chocolate);color:var(--ivory);overflow:hidden;white-space:nowrap;
-  padding:13px 0;font-family:var(--accent);font-size:17px;
-}
-.ticker-track{display:inline-flex;animation:tick 32s linear infinite;will-change:transform}
-.ticker-track span{padding:0 28px}
-.ticker-track span::after{content:"✦";margin-left:56px;color:var(--rose)}
-@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){
-  .ticker-track{animation:none}
-  html{scroll-behavior:auto}
+.ticker{
+background:var(--lavender);
+color:var(--chocolate);
+padding:13px 0;
+overflow:hidden;
+white-space:nowrap;
+font-weight:bold;
+letter-spacing:2px
 }
 
-/* Sections */
-section{padding:72px 0}
-.section-head{margin-bottom:36px}
-.section-head h2{font-size:clamp(32px,4.2vw,52px)}
-.section-head p{margin:10px 0 0;max-width:52ch}
-#shop{background:var(--butter)}
-.back-link{display:inline-block;margin-bottom:22px;color:var(--burgundy);font-family:var(--accent)}
+.ticker span{
+display:inline-block;
+animation:move 24s linear infinite
+}
 
-/* Products */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px}
-.card{display:flex;flex-direction:column;background:var(--ivory);border:1px solid var(--taupe)}
-.card-media{
-  display:block;width:100%;padding:0;border:0;background:var(--blue);
-  aspect-ratio:1/1;overflow:hidden;position:relative;
+@keyframes move{
+to{transform:translateX(-50%)}
 }
-.card-media img{width:100%;height:100%;object-fit:cover}
-.ph{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  background:var(--blue);color:var(--chocolate);font-family:var(--accent);font-style:italic;
-}
-.badge{
-  position:absolute;top:10px;left:10px;background:var(--burgundy);color:var(--ivory);
-  font-size:12px;padding:4px 10px;border-radius:999px;
-}
-.card-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat-label{font-size:13px;color:var(--burgundy);font-family:var(--accent);font-style:italic}
-.card-title{
-  background:none;border:0;padding:0;text-align:left;
-  font-family:var(--display);font-size:20px;color:var(--chocolate);line-height:1.2;
-}
-.card-title:hover{text-decoration:underline}
-.price{font-weight:700;font-size:17px}
-.card-foot{margin-top:auto;padding-top:10px}
-.add-btn{
-  width:100%;background:var(--chocolate);color:var(--ivory);border:0;
-  border-radius:999px;padding:10px 14px;font-size:15px;
-}
-.add-btn:hover{background:var(--burgundy)}
-.oos{
-  display:block;text-align:center;border:1px solid var(--taupe);color:var(--chocolate);
-  border-radius:999px;padding:9px 14px;font-size:14px;background:var(--butter);
-}
-.note{font-family:var(--accent);font-style:italic;color:var(--chocolate);grid-column:1/-1}
 
-/* Story */
-#story{background:var(--chocolate);color:var(--ivory)}
-#story h2{color:var(--ivory)}
-.story{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
-.story p{max-width:56ch;font-size:18px}
-.story .kicker{color:var(--lavender)}
-.story em{color:var(--lavender);font-family:var(--accent)}
-.brandmark{
-  border:2px solid var(--lavender);padding:48px 24px;text-align:center;
-  outline:1px solid var(--lavender);outline-offset:10px;
-  font-family:var(--accent);color:var(--ivory);
-  justify-self:center;width:100%;max-width:340px;
-}
-.brandmark b{display:block;font-size:34px;letter-spacing:.3em;padding-left:.3em}
-.brandmark span{display:block;margin-top:10px;letter-spacing:.5em;padding-left:.5em;color:var(--lavender)}
+.section{padding:65px 5%}
 
-/* Reviews */
-#reviews{background:var(--ivory)}
-.review{background:var(--butter);padding:22px;border:1px solid var(--taupe)}
-.stars{color:var(--burgundy);letter-spacing:2px;font-size:16px}
-.review p{margin:10px 0 14px}
-.review .who{font-family:var(--accent);font-style:italic;color:var(--chocolate)}
-#quotesSection{background:var(--lavender);padding:56px 0}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
-blockquote{margin:0;font-family:var(--display);font-size:24px;line-height:1.3;color:var(--chocolate)}
-blockquote cite{display:block;margin-top:12px;font-family:var(--accent);font-size:15px;font-style:italic;color:var(--burgundy)}
-
-/* Footer */
-#siteFooter{background:var(--blue);padding:56px 0 40px;color:var(--chocolate)}
-.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-.foot h3{font-size:22px;margin-bottom:10px}
-.foot p{margin:0 0 8px}
-.foot .wa{
-  display:inline-block;margin-top:6px;background:var(--chocolate);color:var(--ivory);
-  text-decoration:none;padding:11px 22px;border-radius:999px;
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:28px;
+gap:20px
 }
-.foot .wa:hover{background:var(--burgundy)}
-.copy{margin-top:36px;font-size:13px;border-top:1px solid var(--chocolate);padding-top:16px}
 
-/* Overlays */
-#backdrop{
-  position:fixed;inset:0;background:rgba(41,41,41,.5);z-index:50;
-  opacity:0;pointer-events:none;transition:opacity .25s;
+h2{
+font:clamp(32px,4vw,48px) 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate);
+font-weight:normal;
+margin:8px 0
 }
-#backdrop.open{opacity:1;pointer-events:auto}
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px
+}
+
+.category-page{
+min-height:65vh;
+background:var(--ivory)
+}
+
+.category-page .category-intro{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:28px;
+flex-wrap:wrap
+}
+
+.back-link{
+display:inline-block;
+padding:10px 14px;
+border:1px solid var(--chocolate);
+color:var(--chocolate);
+font-size:12px;
+letter-spacing:1px;
+text-transform:uppercase
+}
+
+.sold-out{
+display:block;
+margin-top:13px;
+padding:11px;
+background:#eee5dc;
+color:#765d59;
+text-align:center;
+text-transform:uppercase;
+letter-spacing:1px;
+font-size:11px
+}
+
+.product{
+background:#fffaf3;
+padding:12px;
+border:1px solid #e6ddd2
+}
+
+.product img{
+width:100%;
+height:245px;
+object-fit:cover;
+background:#e5ddd2
+}
+
+.product h3{
+font:22px Georgia;
+color:var(--chocolate);
+font-weight:normal;
+margin:13px 0 5px
+}
+
+.product .meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px
+}
+
+.product button{
+margin-top:13px;
+width:100%;
+padding:11px;
+border:1px solid var(--chocolate);
+background:transparent;
+color:var(--chocolate);
+text-transform:uppercase;
+letter-spacing:1px;
+font-size:11px
+}
+
+.product button:hover{
+background:var(--chocolate);
+color:white
+}
+
+.note{
+font-size:12px;
+color:#746b64;
+line-height:1.6
+}
+
+.story{
+background:var(--chocolate);
+color:var(--ivory);
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center
+}
+
+.story h2{color:var(--ivory)}
+
+.story p{
+line-height:1.8;
+max-width:560px
+}
+
+.story-mark{
+border:1px solid #c9aeb0;
+padding:40px;
+text-align:center;
+font:italic 42px Georgia;
+color:var(--lavender)
+}
+
+#reviewsGrid .product img{
+width:100%;
+height:250px;
+object-fit:cover
+}
+
+#quotesSection:empty{display:none}
+
+.review-caption{
+padding:12px;
+background:white;
+font-size:14px;
+line-height:1.5
+}
+
+footer{
+padding:35px 5%;
+background:var(--blue);
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+font-size:12px
+}
+
+.drawer{
+position:fixed;
+inset:0;
+background:#0007;
+display:none;
+justify-content:flex-end;
+z-index:20
+}
+
+.drawer.open{display:flex}
+
 .panel{
-  position:fixed;top:0;bottom:0;width:min(400px,92vw);background:var(--ivory);z-index:60;
-  display:flex;flex-direction:column;transition:transform .3s ease;visibility:hidden;
+background:var(--ivory);
+width:min(420px,100%);
+height:100%;
+padding:25px;
+overflow:auto
 }
-#menuDrawer{left:0;transform:translateX(-102%);border-right:1px solid var(--taupe)}
-#drawer{right:0;transform:translateX(102%);border-left:1px solid var(--taupe)}
-.panel.open{transform:none;visibility:visible}
-.panel-head{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:18px 22px;border-bottom:1px solid var(--taupe);background:var(--butter);
+
+.menu-drawer{justify-content:flex-start}
+
+.menu-panel{
+width:min(340px,82vw);
+box-shadow:8px 0 30px #0002
 }
-.panel-head h2{font-size:26px}
-.close-btn{background:none;border:0;font-size:24px;color:var(--chocolate);padding:4px 8px}
-.menu-links{display:flex;flex-direction:column;padding:12px 22px;overflow:auto}
+
+.menu-links{
+display:flex;
+flex-direction:column;
+margin-top:35px
+}
+
 .menu-links a{
-  text-decoration:none;padding:14px 0;border-bottom:1px solid var(--blue);
-  font-family:var(--display);font-size:22px;color:var(--chocolate);
+padding:17px 0;
+border-bottom:1px solid #e4d9cc;
+font:23px 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate)
 }
-.menu-links a:hover{color:var(--burgundy)}
-.bag-items{flex:1;overflow:auto;padding:8px 22px}
-.bag-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--blue)}
-.bag-item .thumb{width:64px;height:64px;background:var(--blue);overflow:hidden}
-.bag-item .thumb img{width:100%;height:100%;object-fit:cover}
-.bag-item h4{margin:0;font-family:var(--display);font-size:16px;color:var(--chocolate)}
-.bag-item small{color:var(--burgundy)}
-.qty{display:flex;align-items:center;gap:8px}
+
+.menu-caption{
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#8b7770
+}
+
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.close-btn{
+border:1px solid var(--chocolate);
+background:transparent;
+color:var(--chocolate);
+width:36px;
+height:36px;
+font-size:18px;
+line-height:1
+}
+
+.panel h2{font-size:30px}
+
+.cart-row{
+display:flex;
+justify-content:space-between;
+gap:12px;
+border-bottom:1px solid #ddd;
+padding:14px 0;
+font-size:14px
+}
+
+.qty{
+display:flex;
+gap:8px;
+align-items:center
+}
+
 .qty button{
-  width:28px;height:28px;border-radius:50%;border:1px solid var(--chocolate);
-  background:var(--ivory);color:var(--chocolate);line-height:1;
+border:1px solid #aaa;
+background:transparent;
+padding:3px 8px
 }
-.qty button:hover{background:var(--butter)}
-.bag-foot{padding:18px 22px;border-top:1px solid var(--taupe);background:var(--butter)}
-.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:12px}
-.order-btn{
-  width:100%;background:var(--burgundy);color:var(--ivory);border:0;border-radius:999px;
-  padding:13px;font-size:16px;
-}
-.order-btn:disabled{background:var(--taupe);cursor:not-allowed}
-.empty{padding:36px 0;text-align:center;font-family:var(--accent);font-style:italic}
 
-#productModal{
-  position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
-  background:rgba(41,41,41,.55);padding:20px;
+.total{
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+padding:20px 0
 }
-#productModal.open{display:flex}
-.modal-box{
-  position:relative;background:var(--ivory);max-width:900px;width:100%;max-height:92vh;overflow:auto;
-  display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--taupe);
-}
-.modal-box .close-btn{position:absolute;top:8px;right:8px;z-index:2;background:var(--ivory);border-radius:50%}
-.modal-img{background:var(--blue);min-height:320px}
-.modal-img img{width:100%;height:100%;object-fit:cover}
-.modal-info{padding:40px 32px;display:flex;flex-direction:column;gap:12px}
-.modal-info h2{font-size:34px}
-.modal-info .price{font-size:22px}
-.modal-info p{margin:0;white-space:pre-line}
-.modal-info .add-btn{margin-top:10px;max-width:260px}
 
-/* Responsive */
-@media (max-width:900px){
-  .hero,.story{grid-template-columns:1fr;gap:44px}
-  .foot{grid-template-columns:1fr 1fr}
-  .foot > :first-child{grid-column:1/-1}
+.whatsapp{
+width:100%;
+padding:15px;
+border:0;
+background:#315b45;
+color:white;
+text-transform:uppercase;
+letter-spacing:1px
 }
-@media (max-width:700px){
-  header{padding:10px 14px}
-  .logo b{font-size:18px}
-  .logo span{font-size:10px}
-  .bag-btn{padding:8px 14px;font-size:14px}
-  .wrap{padding:0 18px}
-  #home{padding:36px 0 56px}
-  section{padding:52px 0}
-  .stamp{width:100px;height:100px;font-size:13px;left:-10px;bottom:-24px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
-  .card-title{font-size:17px}
-  .card-body{padding:12px}
-  .modal-box{grid-template-columns:1fr}
-  .modal-img{min-height:240px;aspect-ratio:1/1}
-  .modal-info{padding:24px 20px}
-  .foot{grid-template-columns:1fr}
-  blockquote{font-size:21px}
+
+.empty{
+padding:30px 0;
+color:#766
 }
-@media (max-width:390px){
-  .logo b{font-size:15px;letter-spacing:.22em}
-  .logo span{letter-spacing:.35em}
-  .bag-btn{padding:7px 11px;font-size:13px}
-  .icon-btn{font-size:22px;padding:4px}
-  .hero-photo{border-width:8px;box-shadow:9px 9px 0 var(--lavender)}
-  .stamp{display:none}
-  .grid{grid-template-columns:1fr}
-  .btn{padding:12px 22px}
-  .bag-item{grid-template-columns:52px 1fr auto}
-  .bag-item .thumb{width:52px;height:52px}
+
+@media(max-width:700px){
+header{padding:13px 4%}
+.hero{
+grid-template-columns:1fr;
+background:var(--ivory);
+padding-top:40px
+}
+.hero-art{
+background:var(--blue);
+min-height:300px
+}
+.hero-art img{height:270px}
+.products{
+grid-template-columns:repeat(2,1fr);
+gap:10px
+}
+.product img{height:180px}
+.section{padding:48px 5%}
+.section-head{
+align-items:start;
+flex-direction:column
+}
+.story{grid-template-columns:1fr}
+}
+
+@media(max-width:390px){
+.products{grid-template-columns:1fr}
+.product img{height:250px}
 }
 </style>
 </head>
+
 <body>
 
-<div id="announcementBar" class="hidden"></div>
+<div class="topline" id="announcementBar" hidden></div>
 
 <header>
-  <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="menuDrawer" aria-expanded="false">☰</button>
-  <a class="logo" href="./" aria-label="ANIRU FINDS home"><b>ANIRU</b><span>FINDS</span></a>
-  <button class="bag-btn" id="bagBtn" type="button" aria-controls="drawer" aria-expanded="false">Bag (0)</button>
+<button type="button" class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
+<a class="logo" href="./">ANIRU<small>FINDS</small></a>
+<div class="header-actions">
+<button type="button" class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
+</div>
 </header>
 
 <main>
-  <section id="home">
-    <div class="wrap hero">
-      <div>
-        <p class="kicker">New finds, every week</p>
-        <h1>Finds that make a statement.</h1>
-        <p class="lead">Jewellery and accessories chosen to be noticed. Pick a piece, wear it your way, and order in a message on WhatsApp.</p>
-        <a class="btn" href="#shop">Explore the collection</a>
-      </div>
-      <div class="hero-art">
-        <!-- Replace the src below with your own photo (e.g. "images/hero.jpg") -->
-        <img class="hero-photo" id="heroPhoto" alt="Gold jewellery arranged on a butter-yellow backdrop" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 600'%3E%3Crect width='500' height='600' fill='%23feefb8'/%3E%3Ccircle cx='250' cy='330' r='190' fill='%23c9b6dc'/%3E%3Cpath d='M110 120 C140 420 360 420 390 120' fill='none' stroke='%23432f2e' stroke-width='5'/%3E%3Ccircle cx='250' cy='352' r='34' fill='%2374334f'/%3E%3Ccircle cx='250' cy='352' r='14' fill='%23fff9e9'/%3E%3Ccircle cx='120' cy='470' r='36' fill='none' stroke='%23432f2e' stroke-width='7'/%3E%3Ccircle cx='380' cy='470' r='36' fill='none' stroke='%23432f2e' stroke-width='7'/%3E%3Ccircle cx='120' cy='440' r='7' fill='%23e7a9c1'/%3E%3Ccircle cx='380' cy='440' r='7' fill='%23e7a9c1'/%3E%3C/svg%3E">
-        <div class="stamp" aria-hidden="true">Wear it your way</div>
-      </div>
-    </div>
-  </section>
 
-  <div id="ticker" aria-hidden="true">
-    <div class="ticker-track" id="tickerTrack"></div>
-  </div>
+<section class="hero" id="home">
+<div>
+<div class="kicker">Jewellery · Accessories · Self-expression</div>
+<h1>Finds that<br>make a statement.</h1>
+<p>Not just an accessory. A little piece of your personality. Discover expressive details, everyday favourites and pieces that refuse to blend in.</p>
+<a class="btn" href="#shop">Explore the collection</a>
+</div>
 
-  <section id="categoryPage" class="hidden">
-    <div class="wrap">
-      <a class="back-link" href="./">← Back to home</a>
-      <div class="section-head"><h2 id="categoryTitle">Collection</h2></div>
-      <div class="grid" id="categoryProducts"></div>
-    </div>
-  </section>
+<div class="hero-art">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery editorial still life">
+<div class="stamp">Wear it<br>your way</div>
+</div>
+</section>
 
-  <section id="shop">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Best Sellers</h2>
-        <p>The pieces people keep coming back for.</p>
-      </div>
-      <div class="grid" id="products"><p class="note">Loading the collection…</p></div>
-    </div>
-  </section>
+<div class="ticker" id="ticker">
+<span>✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ ANIRU FINDS ✳ MAKE IT YOURS ✳ EVERYDAY STATEMENTS ✳ </span>
+</div>
 
-  <section id="story">
-    <div class="wrap story">
-      <div>
-        <p class="kicker">Our story</p>
-        <h2>Small finds, <em>big</em> presence.</h2>
-        <p style="margin-top:22px">ANIRU FINDS started with one idea: the right accessory changes how you carry the whole outfit. We hunt for pieces with character, check each one by hand, and price them so you can wear something bold every day.</p>
-        <p>Every order is handled personally on WhatsApp, so you can ask questions, see more photos, and get your piece your way.</p>
-      </div>
-      <div class="brandmark" aria-hidden="true"><b>ANIRU</b><span>FINDS</span></div>
-    </div>
-  </section>
+<section class="section category-page" id="categoryPage" hidden>
+<div class="category-intro">
+<h2 id="categoryTitle">Category</h2>
+<a class="back-link" href="./">← Back to home</a>
+</div>
+<div class="products" id="categoryProducts"></div>
+</section>
 
-  <section id="reviews">
-    <div class="wrap">
-      <div class="section-head"><h2>Customer Love</h2></div>
-      <div class="grid" id="reviewsGrid"></div>
-    </div>
-  </section>
+<section class="section" id="shop" style="background:var(--butter)">
+<div class="section-head">
+<div>
+<div class="kicker">The pieces everyone loves</div>
+<h2>Best Sellers</h2>
+</div>
+<p class="note">Customer favourites, curated for every style.</p>
+</div>
+<div class="products" id="products"></div>
+</section>
 
-  <section id="quotesSection" class="hidden">
-    <div class="wrap quotes" id="quotesGrid"></div>
-  </section>
+<section class="section story" id="story">
+<div>
+<div class="kicker" style="color:var(--lavender)">A little about us</div>
+<h2>Made to be<br>your kind of different.</h2>
+<p>ANIRU FINDS is a space for pieces with personality — from subtle everyday details to bold statement accessories. Curated for every style, every mood and every identity.</p>
+<p class="note" style="color:#d9c9c5">Add your own founder story here before launch.</p>
+</div>
+
+<div class="story-mark">
+ANIRU<br>
+<span style="font:12px Arial;letter-spacing:8px">FINDS</span><br>
+<span style="font-size:19px">✳</span>
+</div>
+</section>
+
+<section class="section" id="customerLove" style="background:var(--ivory)">
+<div class="section-head">
+<div>
+<div class="kicker">Kind words, real moments</div>
+<h2>Customer Love</h2>
+</div>
+<p class="note">A little love from the people who wear ANIRU FINDS.</p>
+</div>
+<div id="reviewsGrid" class="products"></div>
+</section>
+
+<section class="section" id="quotesSection" style="background:var(--butter);text-align:center">
+<div class="kicker">A little reminder</div>
+<div id="homepageQuotes" style="max-width:850px;margin:18px auto;font:clamp(22px,4vw,38px) 'Bodoni Moda',Georgia,serif;color:var(--chocolate)"></div>
+</section>
+
 </main>
 
 <footer id="siteFooter">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <h3>ANIRU FINDS</h3>
-        <p>Finds that make a statement.</p>
-        <a class="wa" href="https://wa.me/919265715007" target="_blank" rel="noopener">Order or ask on WhatsApp</a>
-      </div>
-      <div>
-        <h3>Follow</h3>
-        <p>Instagram: @your_handle (add link here)</p>
-      </div>
-      <div>
-        <h3>Help</h3>
-        <p>Shipping: details coming soon.</p>
-        <p>Returns: details coming soon.</p>
-      </div>
-    </div>
-    <div class="copy">© <span id="year"></span> ANIRU FINDS. All rights reserved.</div>
-  </div>
+<div>
+<strong style="font:22px Georgia;color:var(--chocolate)">ANIRU FINDS</strong>
+<p>Finds that make a statement.</p>
+</div>
+<div>
+Questions or custom orders?<br>
+<a href="https://wa.me/919265715007" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp ↗</a>
+</div>
+<div>
+Instagram · Shipping · Returns<br>
+<span class="note">Add your Instagram handle and policies before launch.</span>
+</div>
 </footer>
 
-<div id="backdrop"></div>
+<div class="drawer menu-drawer" id="menuDrawer" onclick="if(event.target===this)toggleMenu(false)">
+<div class="panel menu-panel">
+<div class="panel-head">
+<div>
+<div class="menu-caption">Explore ANIRU FINDS</div>
+<h2>Categories</h2>
+</div>
+<button type="button" class="close-btn" id="closeMenuBtn" onclick="toggleMenu(false)" aria-label="Close menu">✕</button>
+</div>
 
-<aside class="panel" id="menuDrawer" aria-label="Menu" aria-hidden="true">
-  <div class="panel-head">
-    <h2>Menu</h2>
-    <button class="close-btn" id="menuClose" type="button" aria-label="Close menu">✕</button>
-  </div>
-  <nav class="menu-links" id="menuLinks">
-    <a href="./">Home</a>
-    <a href="./#shop">Best Sellers</a>
-    <a href="./?category=__all__">All Products</a>
-    <a href="./#story" id="menuStory">Our Story</a>
-    <a href="#siteFooter">Contact Us</a>
-  </nav>
-</aside>
+<nav class="menu-links" id="menuLinks">
+<a href="#home" onclick="toggleMenu(false)">Home</a>
+<a href="./" onclick="toggleMenu(false)">Best Sellers</a>
+<a href="./?category=__all__" onclick="toggleMenu(false)">All Products</a>
+<a href="#story" onclick="toggleMenu(false)">Our Story</a>
+<a href="https://wa.me/919265715007" target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
+</nav>
+</div>
+</div>
 
-<aside class="panel" id="drawer" aria-label="Shopping bag" aria-hidden="true">
-  <div class="panel-head">
-    <h2>Your bag</h2>
-    <button class="close-btn" id="bagClose" type="button" aria-label="Close bag">✕</button>
-  </div>
-  <div class="bag-items" id="bagItems"></div>
-  <div class="bag-foot">
-    <div class="total"><span>Total</span><span id="bagTotal">₹0</span></div>
-    <button class="order-btn" id="orderBtn" type="button">Order on WhatsApp</button>
-  </div>
-</aside>
-
-<div id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
-  <div class="modal-box" id="modalBox">
-    <button class="close-btn" id="modalClose" type="button" aria-label="Close product details">✕</button>
-    <div class="modal-img" id="modalImg"></div>
-    <div class="modal-info" id="modalInfo"></div>
-  </div>
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
+<div class="panel">
+<div class="panel-head">
+<h2>Your bag</h2>
+<button type="button" class="close-btn" id="closeCartBtn" onclick="toggleCart(false)" aria-label="Close bag">✕</button>
+</div>
+<div id="cart-items"></div>
+<div class="total">
+<span>Total</span>
+<span id="total">₹0</span>
+</div>
+<button type="button" class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
+<p class="note">Your order request will open in WhatsApp. We'll confirm availability, delivery charges and payment details with you.</p>
+</div>
 </div>
 
 <script>
-(function(){
-  "use strict";
+const SUPABASE_URL="https://gsqfgeskonuefefjzita.supabase.co";
+const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 
-  /* ---------- Configuration ---------- */
-  var SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-  var SUPABASE_KEY = "YOUR-PUBLIC-ANON-KEY";
-  var WHATSAPP = "919265715007";
-  var TICKER_ITEMS = ["Finds that make a statement","Wear it your way","Order on WhatsApp","New pieces added often","Jewellery & accessories"];
+let products=[];
+let cart={};
+let customCategories=[];
 
-  /* ---------- State ---------- */
-  var state = { products: [], categories: [], cart: [], settings: null };
-  var params = new URLSearchParams(window.location.search);
-  var categoryParam = params.get("category");
-  var isCategoryView = categoryParam !== null && categoryParam !== "";
+const requestedCategory=new URLSearchParams(location.search).get('category');
 
-  /* ---------- Helpers ---------- */
-  function $(id){ return document.getElementById(id); }
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
-  function escapeHtml(value){
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+function escapeHtml(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
 
-  function formatPrice(n){
-    var num = Number(n);
-    if (!isFinite(num)) num = 0;
-    return "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  }
+function normalizeCategories(raw){
+if(Array.isArray(raw)){
+return raw.map(x=>String(x||'').trim()).filter(Boolean);
+}
+if(typeof raw==='string'){
+const trimmed=raw.trim();
+if(!trimmed)return[];
+try{
+const parsed=JSON.parse(trimmed);
+if(Array.isArray(parsed)){
+return parsed.map(x=>String(x||'').trim()).filter(Boolean);
+}
+}catch(_){}
+return trimmed.split(',').map(x=>x.trim()).filter(Boolean);
+}
+return[];
+}
 
-  function safeUrl(u){
-    var s = String(u || "").trim();
-    if (!s) return "";
-    if (/^(https?:)?\/\//i.test(s) || /^data:image\//i.test(s) || /^[\w.\/-]+$/.test(s)) return s;
-    return "";
-  }
+function renderMenuCategories(cats){
+const nav=document.getElementById('menuLinks');
+if(!nav)return;
 
-  function isOut(p){
-    return p.stock_quantity !== null && p.stock_quantity !== undefined && p.stock_quantity !== "" && Number(p.stock_quantity) <= 0;
-  }
+nav.querySelectorAll('[data-dynamic-category]').forEach(x=>x.remove());
+const storyLink=nav.querySelector('a[href="#story"]');
 
-  function findProduct(id){
-    for (var i = 0; i < state.products.length; i++){
-      if (String(state.products[i].id) === String(id)) return state.products[i];
-    }
-    return null;
-  }
+cats.forEach(c=>{
+const link=document.createElement('a');
+link.href='./?category='+encodeURIComponent(c);
+link.textContent=c;
+link.dataset.dynamicCategory='1';
+link.addEventListener('click',()=>toggleMenu(false));
+if(storyLink){
+nav.insertBefore(link,storyLink);
+}else{
+nav.appendChild(link);
+}
+});
+}
 
-  function api(path){
-    return fetch(SUPABASE_URL + "/rest/v1/" + path, {
-      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
-    }).then(function(r){
-      if (!r.ok) throw new Error("Request failed: " + r.status);
-      return r.json();
-    });
-  }
+function productCard(p){
+return `
+<article class="product">
+<img src="${escapeHtml(p.image_url||'')}" alt="${escapeHtml(p.name)}" loading="lazy">
+${p.product_label?`<div class="kicker">${escapeHtml(p.product_label)}</div>`:''}
+<h3>${escapeHtml(p.name)}</h3>
+<div class="meta">
+<span>${escapeHtml(p.category||'')}</span>
+<strong>${money(Number(p.price))}</strong>
+</div>
+${Number(p.stock_quantity)>0
+?`<button type="button" onclick="add('${escapeHtml(p.id)}')">Add to bag +</button>`
+:'<span class="sold-out">Out of stock</span>'}
+</article>`;
+}
 
-  function normalizeCategories(raw){
-    var list = raw;
-    if (typeof list === "string"){
-      var t = list.trim();
-      if (t.charAt(0) === "["){
-        try { list = JSON.parse(t); } catch (e) { list = t.split(","); }
-      } else {
-        list = t.split(",");
-      }
-    }
-    if (!Array.isArray(list)) return [];
-    var seen = {}, out = [];
-    list.forEach(function(c){
-      var name = String(c == null ? "" : c).trim();
-      var key = name.toLowerCase();
-      if (name && !seen[key]){ seen[key] = true; out.push(name); }
-    });
-    return out;
-  }
+function renderProducts(){
+const visible=products.filter(p=>
+Number(p.stock_quantity)>0 && p.is_best_seller
+);
 
-  function lockScroll(){
-    var anyOpen = $("menuDrawer").classList.contains("open") ||
-                  $("drawer").classList.contains("open") ||
-                  $("productModal").classList.contains("open");
-    document.body.classList.toggle("locked", anyOpen);
-  }
+document.getElementById("products").innerHTML=
+visible.length
+?visible.map(productCard).join("")
+:'<p class="note">Our collection is being updated. Please check back soon.</p>';
+}
 
-  /* ---------- Panels ---------- */
-  function openPanel(panel, btn){
-    closeAll();
-    panel.classList.add("open");
-    panel.setAttribute("aria-hidden", "false");
-    $("backdrop").classList.add("open");
-    if (btn) btn.setAttribute("aria-expanded", "true");
-    lockScroll();
-  }
+function renderCategoryPage(){
+const page=document.getElementById('categoryPage');
+const isCategory=Boolean(requestedCategory);
 
-  function closePanel(panel, btn){
-    panel.classList.remove("open");
-    panel.setAttribute("aria-hidden", "true");
-    if (btn) btn.setAttribute("aria-expanded", "false");
-    if (!$("menuDrawer").classList.contains("open") && !$("drawer").classList.contains("open")){
-      $("backdrop").classList.remove("open");
-    }
-    lockScroll();
-  }
+['home','shop','story','customerLove','quotesSection','ticker','announcementBar','siteFooter'].forEach(id=>{
+const el=document.getElementById(id);
+if(el)el.hidden=isCategory;
+});
 
-  function openMenu(){ openPanel($("menuDrawer"), $("menuBtn")); $("menuClose").focus(); }
-  function closeMenu(){ closePanel($("menuDrawer"), $("menuBtn")); }
-  function openBag(){ renderBag(); openPanel($("drawer"), $("bagBtn")); $("bagClose").focus(); }
-  function closeBag(){ closePanel($("drawer"), $("bagBtn")); }
+page.hidden=!isCategory;
 
-  function closeModal(){
-    $("productModal").classList.remove("open");
-    lockScroll();
-  }
+if(!isCategory)return;
 
-  function closeAll(){
-    closeMenu();
-    closeBag();
-    closeModal();
-  }
+const title=requestedCategory==='__all__'
+?'All Products'
+:requestedCategory;
 
-  /* ---------- Rendering: products ---------- */
-  function mediaHtml(p){
-    var url = safeUrl(p.image_url);
-    if (url) return '<img class="product-img" src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">';
-    return '<div class="ph">ANIRU FINDS</div>';
-  }
+document.title=`${title} | ANIRU FINDS`;
+document.getElementById('categoryTitle').textContent=title;
 
-  function cardHtml(p){
-    var out = isOut(p);
-    var label = p.product_label || p.category || "";
-    var id = escapeHtml(p.id);
-    return '' +
-      '<article class="card">' +
-        '<button class="card-media" type="button" data-open="' + id + '" aria-label="View ' + escapeHtml(p.name) + '">' +
-          mediaHtml(p) +
-          (out ? '<span class="badge">Out of stock</span>' : '') +
-        '</button>' +
-        '<div class="card-body">' +
-          (label ? '<span class="cat-label">' + escapeHtml(label) + '</span>' : '') +
-          '<button class="card-title" type="button" data-open="' + id + '">' + escapeHtml(p.name) + '</button>' +
-          '<span class="price">' + escapeHtml(formatPrice(p.price)) + '</span>' +
-          '<div class="card-foot">' +
-            (out
-              ? '<span class="oos">Out of stock</span>'
-              : '<button class="add-btn" type="button" data-add="' + id + '">Add to bag +</button>') +
-          '</div>' +
-        '</div>' +
-      '</article>';
-  }
+const matches=products.filter(p=>
+requestedCategory==='__all__' ||
+String(p.category||'').trim().toLowerCase()===String(title).trim().toLowerCase()
+);
 
-  function renderBestSellers(){
-    var el = $("products");
-    var best = state.products.filter(function(p){ return p.is_best_seller === true; });
-    if (!best.length) best = state.products.slice(0, 8);
-    if (!best.length){
-      el.innerHTML = '<p class="note">New finds are on the way. Check back soon.</p>';
-      return;
-    }
-    el.innerHTML = best.map(cardHtml).join("");
-  }
+const grid=document.getElementById('categoryProducts');
 
-  function renderCategory(){
-    var wanted = String(categoryParam).trim();
-    var all = wanted === "__all__";
-    var title = "All Products";
-    if (!all){
-      title = wanted;
-      state.categories.forEach(function(c){
-        if (c.toLowerCase() === wanted.toLowerCase()) title = c;
-      });
-    }
-    $("categoryTitle").textContent = title;
-    document.title = title + " | ANIRU FINDS";
-    var list = state.products.filter(function(p){
-      return all || String(p.category || "").trim().toLowerCase() === wanted.toLowerCase();
-    });
-    $("categoryProducts").innerHTML = list.length
-      ? list.map(cardHtml).join("")
-      : '<p class="note">Nothing in this category yet. Browse <a href="./?category=__all__">all products</a>.</p>';
-  }
+grid.innerHTML=matches.length
+?matches.map(productCard).join('')
+:'<p class="empty">No products available in this category yet.</p>';
+}
 
-  function renderMenuCategories(){
-    var story = $("menuStory");
-    state.categories.forEach(function(c){
-      var a = document.createElement("a");
-      a.href = "./?category=" + encodeURIComponent(c);
-      a.textContent = c;
-      story.parentNode.insertBefore(a, story);
-    });
-  }
+async function loadProducts(){
+const headers={
+apikey:SUPABASE_KEY,
+Authorization:'Bearer '+SUPABASE_KEY
+};
 
-  function renderReviews(list){
-    var el = $("reviewsGrid");
-    if (!list.length){
-      el.innerHTML = '<p class="note">Reviews from our customers will appear here.</p>';
-      return;
-    }
-    el.innerHTML = list.map(function(r){
-      var rating = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 0)));
-      var stars = rating ? "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating) : "";
-      var text = r.review || r.comment || r.text || r.message || "";
-      var who = r.name || r.customer_name || r.author || "A happy customer";
-      return '<div class="review">' +
-        (stars ? '<div class="stars" aria-label="' + rating + ' out of 5 stars">' + stars + '</div>' : '') +
-        '<p>' + escapeHtml(text) + '</p>' +
-        '<span class="who">' + escapeHtml(who) + '</span></div>';
-    }).join("");
-  }
+try{
+const sr=await fetch(
+SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',
+{headers}
+);
 
-  function renderQuotes(list){
-    var section = $("quotesSection");
-    var items = list.filter(function(q){ return (q.quote || q.text || q.content); });
-    if (!items.length){ section.classList.add("hidden"); return; }
-    $("quotesGrid").innerHTML = items.map(function(q){
-      var text = q.quote || q.text || q.content;
-      var who = q.author || q.name || "";
-      return '<blockquote>“' + escapeHtml(text) + '”' + (who ? '<cite>' + escapeHtml(who) + '</cite>' : '') + '</blockquote>';
-    }).join("");
-    section.classList.remove("hidden");
-  }
+if(sr.ok){
+const sd=await sr.json();
+if(sd[0]){
+const a=document.getElementById('announcementBar');
+a.textContent=sd[0].announcement||'';
+a.hidden=!(sd[0].announcement_on && sd[0].announcement);
 
-  /* ---------- Product modal ---------- */
-  function openModal(id){
-    var p = findProduct(id);
-    if (!p) return;
-    var out = isOut(p);
-    var label = p.product_label || p.category || "";
-    var desc = String(p.description || "").trim() || "A ANIRU FINDS piece made to be noticed. Message us on WhatsApp for more photos and details.";
-    var url = safeUrl(p.image_url);
-    $("modalImg").innerHTML = url
-      ? '<img class="product-img" src="' + escapeHtml(url) + '" alt="' + escapeHtml(p.name) + '">'
-      : '<div class="ph" style="min-height:320px">ANIRU FINDS</div>';
-    $("modalInfo").innerHTML =
-      (label ? '<span class="cat-label">' + escapeHtml(label) + '</span>' : '') +
-      '<h2>' + escapeHtml(p.name) + '</h2>' +
-      '<span class="price">' + escapeHtml(formatPrice(p.price)) + '</span>' +
-      '<p>' + escapeHtml(desc) + '</p>' +
-      (out
-        ? '<span class="oos">Out of stock</span>'
-        : '<button class="add-btn" type="button" data-add="' + escapeHtml(p.id) + '">Add to bag +</button>');
-    closeMenu();
-    closeBag();
-    $("productModal").classList.add("open");
-    lockScroll();
-    $("modalClose").focus();
-  }
+customCategories=normalizeCategories(sd[0].categories);
+renderMenuCategories(customCategories);
+}
+}
+}catch(e){
+console.warn('Store settings could not load',e);
+}
 
-  /* ---------- Bag ---------- */
-  function saveCart(){
-    try { localStorage.setItem("aniru_finds_cart", JSON.stringify(state.cart)); } catch (e) {}
-  }
+try{
+const r=await fetch(
+SUPABASE_URL+'/rest/v1/products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc',
+{headers}
+);
 
-  function loadCart(){
-    try {
-      var raw = localStorage.getItem("aniru_finds_cart");
-      if (raw){
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) state.cart = parsed.filter(function(i){ return i && i.id != null && i.qty > 0; });
-      }
-    } catch (e) { state.cart = []; }
-  }
+if(!r.ok)throw new Error('Could not load products');
 
-  function cartCount(){
-    return state.cart.reduce(function(s, i){ return s + i.qty; }, 0);
-  }
+products=await r.json();
 
-  function cartTotal(){
-    return state.cart.reduce(function(s, i){ return s + (Number(i.price) || 0) * i.qty; }, 0);
-  }
+renderProducts();
+renderCategoryPage();
 
-  function updateBagCount(){
-    $("bagBtn").textContent = "Bag (" + cartCount() + ")";
-  }
+if(!requestedCategory){
+await loadHomeContent();
+}
+}catch(e){
+document.getElementById('products').innerHTML=
+'<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';
+document.getElementById('categoryProducts').innerHTML=
+'<p class="note">Products are temporarily unavailable. Please try again shortly.</p>';
+}
+}
 
-  function addToCart(id){
-    var p = findProduct(id);
-    if (!p || isOut(p)) return;
-    var max = (p.stock_quantity === null || p.stock_quantity === undefined || p.stock_quantity === "") ? Infinity : Number(p.stock_quantity);
-    var line = null;
-    state.cart.forEach(function(i){ if (String(i.id) === String(p.id)) line = i; });
-    if (line){
-      if (line.qty < max) line.qty += 1;
-    } else {
-      state.cart.push({ id: p.id, name: p.name, price: Number(p.price) || 0, image_url: p.image_url || "", qty: 1 });
-    }
-    saveCart();
-    updateBagCount();
-    renderBag();
-  }
+async function loadHomeContent(){
+const headers={
+apikey:SUPABASE_KEY,
+Authorization:'Bearer '+SUPABASE_KEY
+};
 
-  function changeQty(id, delta){
-    var p = findProduct(id);
-    var max = (!p || p.stock_quantity === null || p.stock_quantity === undefined || p.stock_quantity === "") ? Infinity : Number(p.stock_quantity);
-    for (var i = 0; i < state.cart.length; i++){
-      if (String(state.cart[i].id) === String(id)){
-        var next = state.cart[i].qty + delta;
-        if (next <= 0) state.cart.splice(i, 1);
-        else state.cart[i].qty = Math.min(next, max);
-        break;
-      }
-    }
-    saveCart();
-    updateBagCount();
-    renderBag();
-  }
+try{
+const [qr,rr]=await Promise.all([
+fetch(
+SUPABASE_URL+'/rest/v1/homepage_quotes?select=quote,sort_order&is_active=eq.true&order=sort_order.asc',
+{headers}
+),
+fetch(
+SUPABASE_URL+'/rest/v1/customer_reviews?select=review_text,image_url,sort_order&is_active=eq.true&order=sort_order.asc',
+{headers}
+)
+]);
 
-  function renderBag(){
-    var el = $("bagItems");
-    if (!state.cart.length){
-      el.innerHTML = '<p class="empty">Your bag is empty. Add a find to start your order.</p>';
-    } else {
-      el.innerHTML = state.cart.map(function(i){
-        var url = safeUrl(i.image_url);
-        var id = escapeHtml(i.id);
-        return '<div class="bag-item">' +
-          '<div class="thumb">' + (url ? '<img src="' + escapeHtml(url) + '" alt="">' : '') + '</div>' +
-          '<div><h4>' + escapeHtml(i.name) + '</h4><small>' + escapeHtml(formatPrice(i.price)) + '</small></div>' +
-          '<div class="qty">' +
-            '<button type="button" data-dec="' + id + '" aria-label="Decrease quantity of ' + escapeHtml(i.name) + '">−</button>' +
-            '<span>' + i.qty + '</span>' +
-            '<button type="button" data-inc="' + id + '" aria-label="Increase quantity of ' + escapeHtml(i.name) + '">+</button>' +
-          '</div></div>';
-      }).join("");
-    }
-    $("bagTotal").textContent = formatPrice(cartTotal());
-    $("orderBtn").disabled = !state.cart.length;
-  }
+if(qr.ok){
+const qs=await qr.json();
+document.getElementById('homepageQuotes').innerHTML=
+qs.length
+?qs.map(q=>`<p>“${escapeHtml(q.quote)}”</p>`).join('')
+:'<p>Find your own kind of statement.</p>';
+}
 
-  function orderOnWhatsApp(){
-    if (!state.cart.length) return;
-    var lines = ["Hi ANIRU FINDS, I’d like to order:", ""];
-    state.cart.forEach(function(i){
-      lines.push("• " + i.name + " × " + i.qty + " = " + formatPrice((Number(i.price) || 0) * i.qty));
-    });
-    lines.push("", "Total: " + formatPrice(cartTotal()));
-    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
-  }
+if(rr.ok){
+const rs=await rr.json();
+document.getElementById('reviewsGrid').innerHTML=
+rs.length
+?rs.map(r=>`
+<article class="product">
+<img src="${escapeHtml(r.image_url||'')}" alt="Customer review" loading="lazy">
+<div class="review-caption">${escapeHtml(r.review_text||'')}</div>
+</article>
+`).join('')
+:'<p class="note">Customer stories coming soon.</p>';
+}
+}catch(e){
+console.warn('Homepage content could not load',e);
+}
+}
 
-  /* ---------- Events ---------- */
-  function bindEvents(){
-    $("menuBtn").addEventListener("click", openMenu);
-    $("menuClose").addEventListener("click", closeMenu);
-    $("bagBtn").addEventListener("click", openBag);
-    $("bagClose").addEventListener("click", closeBag);
-    $("orderBtn").addEventListener("click", orderOnWhatsApp);
-    $("modalClose").addEventListener("click", closeModal);
-    $("backdrop").addEventListener("click", closeAll);
+function add(id){
+const p=products.find(x=>String(x.id)===String(id));
 
-    $("productModal").addEventListener("click", function(e){
-      if (e.target === $("productModal")) closeModal();
-    });
+if(!p || cart[id]>=Number(p.stock_quantity)){
+alert('That is the available stock for this item.');
+return;
+}
 
-    $("menuLinks").addEventListener("click", function(e){
-      if (e.target.closest("a")) closeMenu();
-    });
+cart[id]=(cart[id]||0)+1;
+renderCart();
+toggleCart(true);
+}
 
-    document.addEventListener("keydown", function(e){
-      if (e.key === "Escape") closeAll();
-    });
+function toggleMenu(force){
+const drawer=document.getElementById('menuDrawer');
+if(!drawer)return;
+const next=force===undefined?!drawer.classList.contains('open'):Boolean(force);
+drawer.classList.toggle('open',next);
+}
 
-    document.addEventListener("click", function(e){
-      var t = e.target;
-      if (!t.closest) return;
-      var open = t.closest("[data-open]");
-      var add = t.closest("[data-add]");
-      var inc = t.closest("[data-inc]");
-      var dec = t.closest("[data-dec]");
-      if (add){ addToCart(add.getAttribute("data-add")); return; }
-      if (inc){ changeQty(inc.getAttribute("data-inc"), 1); return; }
-      if (dec){ changeQty(dec.getAttribute("data-dec"), -1); return; }
-      if (open){ openModal(open.getAttribute("data-open")); }
-    });
+function toggleCart(force){
+const drawer=document.getElementById('drawer');
+if(!drawer)return;
+const next=force===undefined?!drawer.classList.contains('open'):Boolean(force);
+drawer.classList.toggle('open',next);
+}
 
-    // Swap broken product images for a placeholder
-    document.addEventListener("error", function(e){
-      var img = e.target;
-      if (img && img.tagName === "IMG" && img.classList.contains("product-img")){
-        var ph = document.createElement("div");
-        ph.className = "ph";
-        ph.textContent = "ANIRU FINDS";
-        img.replaceWith(ph);
-      }
-    }, true);
-  }
+function renderCart(){
+const entries=Object.entries(cart).filter(([id,q])=>q>0);
 
-  /* ---------- Page setup ---------- */
-  function setupTicker(){
-    var one = TICKER_ITEMS.map(function(t){ return "<span>" + escapeHtml(t) + "</span>"; }).join("");
-    $("tickerTrack").innerHTML = one + one + one + one;
-  }
+document.getElementById("count").textContent=
+entries.reduce((s,[id,q])=>s+q,0);
 
-  function applyCategoryView(){
-    ["home","ticker","shop","story","reviews","quotesSection","siteFooter"].forEach(function(id){
-      $(id).classList.add("hidden");
-    });
-    $("announcementBar").classList.add("hidden");
-    $("categoryPage").classList.remove("hidden");
-  }
+document.getElementById("cart-items").innerHTML=
+entries.length
+?entries.map(([id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return '';
 
-  function applySettings(s){
-    if (!s) return;
-    var text = String(s.announcement || "").trim();
-    var on = s.announcement_on === true || s.announcement_on === "true";
-    if (on && text && !isCategoryView){
-      $("announcementBar").textContent = text;
-      $("announcementBar").classList.remove("hidden");
-    }
-    state.categories = normalizeCategories(s.categories);
-  }
+return `
+<div class="cart-row">
+<div>
+<strong>${escapeHtml(p.name)}</strong><br>
+${money(Number(p.price))} each
+</div>
+<div class="qty">
+<button type="button" onclick="change('${escapeHtml(id)}',-1)">−</button>
+${q}
+<button type="button" onclick="change('${escapeHtml(id)}',1)">+</button>
+</div>
+</div>`;
+}).join('')
+:'<div class="empty">Your bag is waiting for something lovely.</div>';
 
-  function init(){
-    $("year").textContent = new Date().getFullYear();
-    setupTicker();
-    loadCart();
-    updateBagCount();
-    renderBag();
-    bindEvents();
-    if (isCategoryView) applyCategoryView();
+document.getElementById("total").textContent=
+money(entries.reduce((s,[id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+return s+(p?Number(p.price)*q:0);
+},0));
+}
 
-    var settingsReq = api("store_settings?id=eq.1&select=announcement,announcement_on,categories")
-      .then(function(rows){ applySettings(rows && rows[0]); })
-      .catch(function(){});
+function change(id,d){
+cart[id]=(cart[id]||0)+d;
+if(cart[id]<=0)delete cart[id];
+renderCart();
+}
 
-    var productsReq = api("products?select=id,name,description,price,category,image_url,stock_quantity,is_best_seller,product_label&order=created_at.desc")
-      .then(function(rows){ state.products = Array.isArray(rows) ? rows : []; })
-      .catch(function(){
-        state.products = [];
-        var msg = '<p class="note">We couldn’t load the collection. Please refresh, or message us on WhatsApp.</p>';
-        $(isCategoryView ? "categoryProducts" : "products").innerHTML = msg;
-        return "failed";
-      });
+function checkout(){
+const entries=Object.entries(cart).filter(([id,q])=>q>0);
 
-    Promise.all([settingsReq, productsReq]).then(function(results){
-      renderMenuCategories();
-      if (results[1] === "failed") return;
-      if (isCategoryView) renderCategory(); else renderBestSellers();
-    });
+if(!entries.length){
+alert("Your bag is empty.");
+return;
+}
 
-    if (!isCategoryView){
-      api("homepage_quotes?select=*").then(function(rows){
-        renderQuotes(Array.isArray(rows) ? rows : []);
-      }).catch(function(){ renderQuotes([]); });
+const lines=entries.map(([id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+return p?`${p.name} x ${q} — ${money(Number(p.price)*q)}`:'';
+}).filter(Boolean);
 
-      api("customer_reviews?select=*").then(function(rows){
-        renderReviews(Array.isArray(rows) ? rows : []);
-      }).catch(function(){ renderReviews([]); });
-    }
-  }
+const total=entries.reduce((s,[id,q])=>{
+const p=products.find(x=>String(x.id)===String(id));
+return s+(p?Number(p.price)*q:0);
+},0);
 
-  init();
-})();
+const msg=`Hi ANIRU FINDS! I'd like to place an order:
+
+${lines.join("\n")}
+
+Estimated total: ${money(total)}
+
+My name:
+Delivery address:
+Pincode:
+`;
+
+window.open(
+"https://wa.me/919265715007?text="+encodeURIComponent(msg),
+"_blank",
+"noopener,noreferrer"
+);
+}
+
+renderCart();
+loadProducts();
 </script>
+
 </body>
 </html>
