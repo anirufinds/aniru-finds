@@ -135,7 +135,8 @@ min-height:380px;
 display:flex;
 align-items:center;
 justify-content:center;
-position:relative
+position:relative;
+padding:20px
 }
 
 .hero-art img{
@@ -144,6 +145,33 @@ height:360px;
 object-fit:cover;
 border:12px solid var(--ivory);
 box-shadow:12px 12px 0 var(--lavender)
+}
+
+.hero-quote-box{
+width:min(88%,430px);
+min-height:300px;
+background:var(--ivory);
+border:1px solid #c9b9a8;
+box-shadow:12px 12px 0 var(--lavender);
+padding:36px 30px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:14px;
+color:var(--chocolate)
+}
+
+.hero-quote-text{
+font:clamp(24px,3.2vw,36px)/1.25 'Bodoni Moda',Georgia,serif;
+color:var(--chocolate);
+margin:0
+}
+
+.hero-quote-sub{
+font-size:11px;
+letter-spacing:2.5px;
+text-transform:uppercase;
+color:#6d5956
 }
 
 .stamp{
@@ -524,9 +552,12 @@ flex-direction:column;
 margin-top:35px
 }
 
-.menu-links a{
+.menu-links a,.menu-links button.menu-item-btn{
 padding:17px 0;
+border:0;
 border-bottom:1px solid #e4d9cc;
+background:transparent;
+text-align:left;
 font:23px 'Bodoni Moda',Georgia,serif;
 color:var(--chocolate)
 }
@@ -611,6 +642,7 @@ background:var(--blue);
 min-height:300px
 }
 .hero-art img{height:270px}
+.hero-quote-box{min-height:240px;padding:24px}
 .products{
 grid-template-columns:repeat(2,1fr);
 gap:10px
@@ -644,7 +676,7 @@ gap:24px
 
 <header>
 <button type="button" class="menu-button" onclick="toggleMenu(true)" aria-label="Open categories menu">☰</button>
-<a class="logo" href="./">ANIRU<small>FINDS</small></a>
+<a class="logo" href="./" onclick="return goHomeView(event)">ANIRU<small>FINDS</small></a>
 <div class="header-actions">
 <button type="button" class="cart-button" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
 </div>
@@ -657,11 +689,15 @@ gap:24px
 <div class="kicker">Jewellery · Accessories · Self-expression</div>
 <h1>Finds that<br>make a statement.</h1>
 <p>Not just an accessory. A little piece of your personality. Discover expressive details, everyday favourites and pieces that refuse to blend in.</p>
-<a class="btn" href="#shop">Explore the collection</a>
+<button type="button" class="btn" onclick="goBestSellersView()">Explore the collection</button>
 </div>
 
-<div class="hero-art">
-<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Jewellery editorial still life">
+<div class="hero-art" id="heroArt">
+<div class="hero-quote-box" id="heroQuoteBox">
+<div class="hero-quote-sub">Signature Note</div>
+<p class="hero-quote-text" id="heroQuoteText">“Adorn the moments that feel unmistakably yours.”</p>
+</div>
+<img id="heroCustomImg" src="" alt="Featured collection" hidden>
 <div class="stamp">Wear it<br>your way</div>
 </div>
 </section>
@@ -673,7 +709,7 @@ gap:24px
 <section class="section category-page" id="categoryPage" hidden>
 <div class="category-intro">
 <h2 id="categoryTitle">Category</h2>
-<a class="back-link" href="./">← Back to home</a>
+<button type="button" class="back-link" onclick="goHomeView()">← Back to home</button>
 </div>
 <div class="products" id="categoryProducts"></div>
 </section>
@@ -755,10 +791,10 @@ Instagram · Shipping · Returns<br>
 </div>
 
 <nav class="menu-links" id="menuLinks">
-<a href="#home" onclick="toggleMenu(false)">Home</a>
-<a href="./" onclick="toggleMenu(false)">Best Sellers</a>
-<a href="./?category=__all__" onclick="toggleMenu(false)">All Products</a>
-<a href="#story" onclick="toggleMenu(false)">Our Story</a>
+<button type="button" class="menu-item-btn" onclick="goHomeView()">Home</button>
+<button type="button" class="menu-item-btn" onclick="goBestSellersView()">Best Sellers</button>
+<a href="./?category=__all__" onclick="return openCategoryView(event,'__all__')">All Products</a>
+<a href="#story" onclick="return goStoryView(event)">Our Story</a>
 <a href="https://wa.me/919265715007" target="_blank" rel="noopener noreferrer">Contact Us ↗</a>
 </nav>
 </div>
@@ -794,12 +830,14 @@ const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 let products=[];
 let cart={};
 let customCategories=[];
+let storeSettings={announcement:'',announcement_on:false,hero_image_url:'',hero_quote:''};
 let activeGalleryImages=[];
 let activeImageIndex=0;
+let homeContentLoaded=false;
 
-const urlParams=new URLSearchParams(location.search);
-const requestedCategory=urlParams.get('category');
-const requestedProductId=urlParams.get('product');
+let requestedCategory=new URLSearchParams(location.search).get('category');
+let requestedProductId=new URLSearchParams(location.search).get('product');
+let requestedFrom=new URLSearchParams(location.search).get('from');
 
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
@@ -838,6 +876,29 @@ const merged=[...primary,...extra];
 return [...new Set(merged)];
 }
 
+function applyHeroMedia(sd){
+const imgEl=document.getElementById('heroCustomImg');
+const quoteBox=document.getElementById('heroQuoteBox');
+const quoteText=document.getElementById('heroQuoteText');
+if(!imgEl||!quoteBox||!quoteText)return;
+
+const customImg=(sd?.hero_image_url||'').trim();
+const customQuote=(sd?.hero_quote||'').trim();
+
+if(customImg){
+imgEl.src=customImg;
+imgEl.hidden=false;
+quoteBox.hidden=true;
+}else{
+imgEl.src='';
+imgEl.hidden=true;
+quoteBox.hidden=false;
+quoteText.textContent=customQuote
+?(customQuote.startsWith('“')?customQuote:`“${customQuote}”`)
+:'“Adorn the moments that feel unmistakably yours.”';
+}
+}
+
 function renderMenuCategories(cats){
 const nav=document.getElementById('menuLinks');
 if(!nav)return;
@@ -850,7 +911,7 @@ const link=document.createElement('a');
 link.href='./?category='+encodeURIComponent(c);
 link.textContent=c;
 link.dataset.dynamicCategory='1';
-link.addEventListener('click',()=>toggleMenu(false));
+link.addEventListener('click',e=>openCategoryView(e,c));
 if(storyLink){
 nav.insertBefore(link,storyLink);
 }else{
@@ -858,6 +919,109 @@ nav.appendChild(link);
 }
 });
 }
+
+function syncUrlParams(){
+const params=new URLSearchParams();
+if(requestedProductId){
+params.set('product',requestedProductId);
+if(requestedFrom)params.set('from',requestedFrom);
+}else if(requestedCategory){
+params.set('category',requestedCategory);
+}
+const qs=params.toString();
+const targetUrl=qs?`./?${qs}`:'./';
+if(location.search!==(qs?`?${qs}`:'')){
+try{
+history.pushState({requestedCategory,requestedProductId,requestedFrom},'',targetUrl);
+}catch(_){}
+}
+}
+
+async function applyRoute(scrollTarget){
+const params=new URLSearchParams(location.search);
+requestedCategory=params.get('category');
+requestedProductId=params.get('product');
+requestedFrom=params.get('from');
+
+updateSectionVisibility();
+renderProducts();
+renderCategoryPage();
+renderProductPage();
+
+if(!requestedCategory && !requestedProductId){
+document.title='ANIRU FINDS — Finds that make a statement';
+if(!homeContentLoaded){
+await loadHomeContent();
+}
+}
+
+if(scrollTarget==='top'){
+window.scrollTo({top:0,behavior:'smooth'});
+}else if(scrollTarget==='shop'){
+const shopEl=document.getElementById('shop');
+if(shopEl)shopEl.scrollIntoView({behavior:'smooth'});
+}else if(scrollTarget==='story'){
+const storyEl=document.getElementById('story');
+if(storyEl)storyEl.scrollIntoView({behavior:'smooth'});
+}
+}
+
+async function goHomeView(e){
+if(e)e.preventDefault();
+toggleMenu(false);
+requestedCategory=null;
+requestedProductId=null;
+requestedFrom=null;
+syncUrlParams();
+await applyRoute('top');
+return false;
+}
+
+async function goBestSellersView(){
+toggleMenu(false);
+requestedCategory=null;
+requestedProductId=null;
+requestedFrom=null;
+syncUrlParams();
+await applyRoute('shop');
+}
+
+async function goStoryView(e){
+if(e)e.preventDefault();
+toggleMenu(false);
+requestedCategory=null;
+requestedProductId=null;
+requestedFrom=null;
+syncUrlParams();
+await applyRoute('story');
+return false;
+}
+
+async function openCategoryView(e,categoryName){
+if(e)e.preventDefault();
+toggleMenu(false);
+requestedProductId=null;
+requestedFrom=null;
+requestedCategory=categoryName;
+syncUrlParams();
+await applyRoute('top');
+return false;
+}
+
+async function openProductView(e,productId){
+if(e)e.preventDefault();
+toggleMenu(false);
+requestedFrom=requestedCategory||null;
+requestedCategory=null;
+requestedProductId=String(productId);
+syncUrlParams();
+await applyRoute('top');
+return false;
+}
+
+window.addEventListener('popstate',()=>{
+applyRoute();
+});
 
 function productCard(p){
 const safeId=escapeHtml(p.id);
@@ -867,7 +1031,7 @@ const productHref='./?product='+encodeURIComponent(p.id)+(requestedCategory?'&fr
 
 return `
 <article class="product">
-<a class="product-link" href="${productHref}">
+<a class="product-link" href="${productHref}" onclick="return openProductView(event,'${safeId}')">
 <div class="product-img-wrap">
 <img src="${escapeHtml(cover)}" alt="${escapeHtml(p.name)}" loading="lazy">
 ${imgs.length>1?`<span class="photo-badge">${imgs.length} photos</span>`:''}
@@ -926,13 +1090,10 @@ document.body.style.overflow='';
 }
 
 function goBackFromProduct(){
-const fromCat=urlParams.get('from');
-if(fromCat){
-location.href='./?category='+encodeURIComponent(fromCat);
-}else if(document.referrer && document.referrer.indexOf(location.host)!==-1){
-history.back();
+if(requestedFrom){
+openCategoryView(null,requestedFrom);
 }else{
-location.href='./';
+goHomeView();
 }
 }
 
@@ -943,6 +1104,11 @@ page.hidden=!isProduct;
 if(!isProduct)return;
 
 const container=document.getElementById('productDetailContent');
+if(!products.length){
+container.innerHTML='<p class="note">Loading product details…</p>';
+return;
+}
+
 const p=products.find(x=>String(x.id)===String(requestedProductId));
 
 if(!p){
@@ -950,7 +1116,7 @@ container.innerHTML=`
 <div class="empty">
 <h2 style="font-size:32px">Product not found.</h2>
 <p class="note">This piece may have been moved or sold out.</p>
-<a class="btn" href="./">Back to collection</a>
+<button type="button" class="btn" onclick="goHomeView()">Back to collection</button>
 </div>`;
 return;
 }
@@ -1044,14 +1210,19 @@ grid.innerHTML=matches.length
 
 function updateSectionVisibility(){
 const hideHome=Boolean(requestedCategory || requestedProductId);
-['home','shop','story','customerLove','quotesSection','ticker','announcementBar','siteFooter'].forEach(id=>{
+['home','shop','story','customerLove','quotesSection','ticker','siteFooter'].forEach(id=>{
 const el=document.getElementById(id);
 if(el)el.hidden=hideHome;
 });
+const a=document.getElementById('announcementBar');
+if(a){
+a.hidden=hideHome || !(storeSettings.announcement_on && storeSettings.announcement);
+}
 }
 
 async function loadProducts(){
 updateSectionVisibility();
+renderProductPage();
 
 const headers={
 apikey:SUPABASE_KEY,
@@ -1060,21 +1231,20 @@ Authorization:'Bearer '+SUPABASE_KEY
 
 try{
 const sr=await fetch(
-SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=announcement,announcement_on,categories',
+SUPABASE_URL+'/rest/v1/store_settings?id=eq.1&select=*',
 {headers}
 );
 
 if(sr.ok){
 const sd=await sr.json();
 if(sd[0]){
+storeSettings=sd[0];
 const a=document.getElementById('announcementBar');
 a.textContent=sd[0].announcement||'';
-if(!requestedCategory && !requestedProductId){
-a.hidden=!(sd[0].announcement_on && sd[0].announcement);
-}
-
 customCategories=normalizeList(sd[0].categories);
 renderMenuCategories(customCategories);
+applyHeroMedia(sd[0]);
+updateSectionVisibility();
 }
 }
 }catch(e){
@@ -1103,8 +1273,10 @@ document.getElementById('products').innerHTML=
 '<p class="note">Our collection is temporarily unavailable. Please try again shortly.</p>';
 document.getElementById('categoryProducts').innerHTML=
 '<p class="note">Products are temporarily unavailable. Please try again shortly.</p>';
+if(requestedProductId){
 document.getElementById('productDetailContent').innerHTML=
 '<p class="note">Product details are temporarily unavailable. Please try again shortly.</p>';
+}
 }
 }
 
@@ -1146,6 +1318,7 @@ rs.length
 `).join('')
 :'<p class="note">Customer stories coming soon.</p>';
 }
+homeContentLoaded=true;
 }catch(e){
 console.warn('Homepage content could not load',e);
 }
