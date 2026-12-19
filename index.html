@@ -630,6 +630,42 @@ padding:30px 0;
 color:#766
 }
 
+.modal{
+position:fixed;
+inset:0;
+background:#0008;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:35
+}
+
+.modal.open{display:flex}
+
+.modal-card{
+background:var(--ivory);
+width:min(560px,100%);
+max-height:88vh;
+overflow:auto;
+border:1px solid #ddd2c6;
+position:relative;
+padding:28px 24px
+}
+
+.modal-close{
+position:absolute;
+top:12px;
+right:12px;
+border:1px solid var(--chocolate);
+background:var(--ivory);
+color:var(--chocolate);
+width:36px;
+height:36px;
+font-size:18px;
+line-height:1
+}
+
 @media(max-width:700px){
 header{padding:13px 4%}
 .hero{
@@ -775,8 +811,10 @@ Questions or custom orders?<br>
 <a href="https://wa.me/919265715007" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp ↗</a>
 </div>
 <div>
-Instagram · Shipping · Returns<br>
-<span class="note">Add your Instagram handle and policies before launch.</span>
+<a href="https://instagram.com/aniru.finds" target="_blank" rel="noopener noreferrer">Instagram ↗</a> ·
+<a href="#shipping" onclick="openPolicy('shipping');return false">Shipping</a> ·
+<a href="#returns" onclick="openPolicy('returns');return false">Returns</a><br>
+<span class="note">@aniru.finds · Pan-India delivery &amp; care policies</span>
 </div>
 </footer>
 
@@ -812,7 +850,7 @@ Instagram · Shipping · Returns<br>
 <span id="total">₹0</span>
 </div>
 <button type="button" class="whatsapp" onclick="checkout()">Place order via WhatsApp</button>
-<p class="note">Your order request will open in WhatsApp. We'll confirm availability, delivery charges and payment details with you.</p>
+<p class="note">Prepaid orders only (no COD). Product prices exclude shipping charges. We'll confirm delivery charges and payment details on WhatsApp.</p>
 </div>
 </div>
 
@@ -823,12 +861,59 @@ Instagram · Shipping · Returns<br>
 <button type="button" class="lb-btn lb-next" id="lbNext" onclick="stepLightbox(1)" aria-label="Next image">›</button>
 </div>
 
+<div class="modal" id="policyModal" onclick="if(event.target===this)closePolicy()">
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+<button type="button" class="modal-close" onclick="closePolicy()" aria-label="Close policy">✕</button>
+<div>
+<div class="kicker">ANIRU FINDS · Store Policy</div>
+<h2 id="policyTitle" style="font-size:32px;margin:8px 0"></h2>
+<div class="detail-desc" id="policyBody" style="margin-bottom:0"></div>
+</div>
+</div>
+</div>
+
 <script>
 const SUPABASE_URL="https://gsqfgeskonuefefjzita.supabase.co";
 const SUPABASE_KEY="sb_publishable_rqpqgOZ6RG6lL8d8ZLn4eg_MyGzsRLy";
 
+const CART_KEY="aniru_finds_cart_v1";
+const CART_TTL_MS=48*60*60*1000;
+
+function loadCart(){
+try{
+const raw=localStorage.getItem(CART_KEY);
+if(!raw)return{};
+const parsed=JSON.parse(raw);
+if(!parsed || !parsed.savedAt || !parsed.items || typeof parsed.items!=='object'){
+localStorage.removeItem(CART_KEY);
+return{};
+}
+if(Date.now()-parsed.savedAt>CART_TTL_MS){
+localStorage.removeItem(CART_KEY);
+return{};
+}
+return parsed.items;
+}catch(_){
+return{};
+}
+}
+
+function saveCart(){
+try{
+const entries=Object.entries(cart).filter(([,q])=>q>0);
+if(!entries.length){
+localStorage.removeItem(CART_KEY);
+return;
+}
+localStorage.setItem(CART_KEY,JSON.stringify({
+savedAt:Date.now(),
+items:Object.fromEntries(entries)
+}));
+}catch(_){}
+}
+
 let products=[];
-let cart={};
+let cart=loadCart();
 let customCategories=[];
 let storeSettings={announcement:'',announcement_on:false,hero_image_url:'',hero_quote:''};
 let activeGalleryImages=[];
@@ -1160,8 +1245,34 @@ ${Number(p.stock_quantity)>0
 </div>`;
 }
 
+const POLICIES={
+shipping:{
+title:'Shipping & Payment Policy',
+body:`• Shipping charges: Product prices do not include shipping charges. Delivery fees are calculated and confirmed on WhatsApp based on your delivery pincode.\n\n• Payment mode: Prepaid orders only. We do not provide Cash on Delivery (COD).\n\n• Order discounts:\n  – Orders above ₹1,500: 5% off\n  – Orders above ₹3,000: 10% off\n  – Orders above ₹5,000: 15% off\n\n• Dispatch & delivery: Orders are packed and dispatched within 2–3 business days after payment confirmation on WhatsApp. Standard pan-India delivery takes 4–7 business days depending on your pincode.\n\n• Tracking: Tracking details are shared on WhatsApp as soon as your parcel ships.`
+},
+returns:{
+title:'Returns & Exchanges',
+body:`• Mandatory unboxing video: Claims for damaged, defective, or missing items can only be made with a full, continuous, unedited unboxing video without any cuts, starting from the sealed package before opening.\n\n• Reporting window: Please share the video and photos on WhatsApp within 24 hours of delivery.\n\n• Hygiene: For hygiene reasons, earrings and pierced jewellery cannot be returned or exchanged unless received damaged or incorrect.\n\n• Resolution: Verified claims qualify for a replacement or store credit. Requests without an uncut unboxing video cannot be accepted.`
+}
+};
+
+function openPolicy(key){
+const item=POLICIES[key];
+if(!item)return;
+document.getElementById('policyTitle').textContent=item.title;
+document.getElementById('policyBody').textContent=item.body;
+document.getElementById('policyModal').classList.add('open');
+document.body.style.overflow='hidden';
+}
+
+function closePolicy(){
+document.getElementById('policyModal').classList.remove('open');
+document.body.style.overflow='';
+}
+
 document.addEventListener('keydown',e=>{
 if(e.key==='Escape'){
+closePolicy();
 closeLightbox();
 toggleMenu(false);
 toggleCart(false);
@@ -1261,6 +1372,7 @@ if(!r.ok)throw new Error('Could not load products');
 
 products=await r.json();
 
+renderCart();
 renderProducts();
 renderCategoryPage();
 renderProductPage();
@@ -1333,6 +1445,7 @@ return;
 }
 
 cart[id]=(cart[id]||0)+1;
+saveCart();
 renderCart();
 toggleCart(true);
 }
@@ -1351,11 +1464,25 @@ const next=force===undefined?!drawer.classList.contains('open'):Boolean(force);
 drawer.classList.toggle('open',next);
 }
 
+function getDiscountRate(subtotal){
+if(subtotal>=5000)return 0.15;
+if(subtotal>=3000)return 0.10;
+if(subtotal>=1500)return 0.05;
+return 0;
+}
+
 function renderCart(){
-const entries=Object.entries(cart).filter(([id,q])=>q>0);
+const entries=Object.entries(cart).filter(([,q])=>q>0);
 
 document.getElementById("count").textContent=
-entries.reduce((s,[id,q])=>s+q,0);
+entries.reduce((s,[,q])=>s+q,0);
+
+if(entries.length && !products.length){
+document.getElementById("cart-items").innerHTML=
+'<div class="empty">Loading your saved bag…</div>';
+document.getElementById("total").textContent=money(0);
+return;
+}
 
 document.getElementById("cart-items").innerHTML=
 entries.length
@@ -1378,21 +1505,29 @@ ${q}
 }).join('')
 :'<div class="empty">Your bag is waiting for something lovely.</div>';
 
-document.getElementById("total").textContent=
-money(entries.reduce((s,[id,q])=>{
+const subtotal=entries.reduce((s,[id,q])=>{
 const p=products.find(x=>String(x.id)===String(id));
 return s+(p?Number(p.price)*q:0);
-},0));
+},0);
+const rate=getDiscountRate(subtotal);
+const discount=Math.round(subtotal*rate);
+const finalTotal=subtotal-discount;
+
+document.getElementById("total").textContent=
+rate>0
+?`${money(finalTotal)} (${Math.round(rate*100)}% off applied)`
+:money(subtotal);
 }
 
 function change(id,d){
 cart[id]=(cart[id]||0)+d;
 if(cart[id]<=0)delete cart[id];
+saveCart();
 renderCart();
 }
 
 function checkout(){
-const entries=Object.entries(cart).filter(([id,q])=>q>0);
+const entries=Object.entries(cart).filter(([,q])=>q>0);
 
 if(!entries.length){
 alert("Your bag is empty.");
@@ -1404,16 +1539,20 @@ const p=products.find(x=>String(x.id)===String(id));
 return p?`${p.name} x ${q} — ${money(Number(p.price)*q)}`:'';
 }).filter(Boolean);
 
-const total=entries.reduce((s,[id,q])=>{
+const subtotal=entries.reduce((s,[id,q])=>{
 const p=products.find(x=>String(x.id)===String(id));
 return s+(p?Number(p.price)*q:0);
 },0);
+const rate=getDiscountRate(subtotal);
+const discount=Math.round(subtotal*rate);
+const finalTotal=subtotal-discount;
 
-const msg=`Hi ANIRU FINDS! I'd like to place an order:
+const msg=`Hi ANIRU FINDS! I'd like to place a prepaid order:
 
 ${lines.join("\n")}
 
-Estimated total: ${money(total)}
+Subtotal: ${money(subtotal)}${rate>0?`\nDiscount (${Math.round(rate*100)}% off): -${money(discount)}`:''}
+Estimated total (excluding shipping): ${money(finalTotal)}
 
 My name:
 Delivery address:
